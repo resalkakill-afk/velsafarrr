@@ -2307,40 +2307,22 @@
    ============================================================== */
 
 const CONFIG = Object.freeze({
-    /*
-       ПОДКЛЮЧЕНИЕ СЕРВЕРА:
 
-       После создания защищенного backend API укажите его адрес.
+    API_BASE: "https://average-collector-montana-teams.trycloudflare.com/api",
 
-       Например:
-       API_BASE: "https://shop.example.com/api"
+    LOCAL_ADMIN_PREVIEW: false,
 
-       Пустая строка = автономный режим без платежей.
-    */
-
-    API_BASE: "",
-
-    /*
-       Показывать локальный редактор настроек в обычном браузере.
-       В Telegram он по умолчанию скрыт.
-
-       После подключения API права выдаются исключительно сервером.
-    */
-    LOCAL_ADMIN_PREVIEW: true,
-
-    /*
-       Банковская оплата доступна только в самостоятельном
-       веб-магазине вне Telegram и при поддержке backend.
-    */
     EXTERNAL_WEB_CARD_ENABLED: false,
 
     MAX_CUSTOM_BC: 100000000,
+
     REQUEST_TIMEOUT: 15000,
+
     REFRESH_INTERVAL: 30000,
 
     STORAGE_KEY: "velsafar_shop_preview_v1"
-});
 
+});
 const tg = window.Telegram?.WebApp || null;
 
 const isTelegram = Boolean(tg?.initData);
