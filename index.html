@@ -1,0 +1,6615 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0B0B12">
+    <meta name="color-scheme" content="dark">
+    <title>Velsafar Online — BC Shop</title>
+
+    <!-- Официальный Telegram Mini Apps SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        /* ======================================================
+           VELSAFAR ONLINE — DESIGN SYSTEM
+        ====================================================== */
+
+        :root {
+            --background: #0B0B12;
+            --surface: #171522;
+            --surface-2: #1D192C;
+            --surface-3: #241E36;
+            --purple: #8B5CF6;
+            --purple-dark: #5B21B6;
+            --purple-light: #A78BFA;
+            --purple-pale: #D8CAFF;
+            --white: #F8F7FF;
+            --muted: #A09AB5;
+            --muted-dark: #756E8D;
+            --border: rgba(167, 139, 250, .14);
+            --green: #56DAB0;
+            --red: #F7819A;
+            --blue: #85BEFF;
+            --silver: #CCD2E5;
+            --bronze: #C48674;
+            --radius: 20px;
+            --shadow: 0 12px 35px rgba(0, 0, 0, .22);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-top: env(safe-area-inset-top, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            background: var(--background);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            color: var(--white);
+            background:
+                radial-gradient(ellipse at 90% 0%, rgba(91, 33, 182, .12), transparent 38%),
+                var(--background);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            color: inherit;
+            border: 0;
+            background: none;
+            touch-action: manipulation;
+        }
+
+        button, a {
+            transition: transform .18s ease, background .2s ease,
+                        border-color .2s ease, opacity .2s ease, box-shadow .2s ease;
+        }
+
+        button:active:not(:disabled) {
+            transform: scale(.965);
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: .45;
+        }
+
+        button:focus-visible, input:focus-visible, select:focus-visible,
+        textarea:focus-visible, summary:focus-visible {
+            outline: 2px solid var(--purple-light);
+            outline-offset: 3px;
+        }
+
+        h1, h2, h3, h4, p {
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 27px;
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -.9px;
+        }
+
+        h2 {
+            font-size: 19px;
+            font-weight: 750;
+            letter-spacing: -.4px;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        a {
+            color: var(--purple-light);
+            text-decoration: none;
+        }
+
+        strong {
+            font-weight: 750;
+        }
+
+        small {
+            font-size: 12px;
+        }
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        .icon {
+            display: inline-block;
+            width: 21px;
+            height: 21px;
+            vertical-align: middle;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .icon.sm { width: 16px; height: 16px; }
+        .icon.lg { width: 28px; height: 28px; }
+        .icon.xl { width: 42px; height: 42px; }
+
+        .hidden, [hidden] {
+            display: none !important;
+        }
+
+        .muted { color: var(--muted); }
+        .purple { color: var(--purple-light); }
+        .green { color: var(--green); }
+        .red { color: var(--red); }
+        .center { text-align: center; }
+        .right { text-align: right; }
+        .small { font-size: 12px; }
+        .tiny { font-size: 11px; }
+        .bold { font-weight: 700; }
+        .break { overflow-wrap: anywhere; }
+        .full { width: 100%; }
+        .mt8 { margin-top: 8px; }
+        .mt12 { margin-top: 12px; }
+        .mt16 { margin-top: 16px; }
+        .mt20 { margin-top: 20px; }
+        .mb12 { margin-bottom: 12px; }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .grow {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 16px 0;
+        }
+
+        .uppercase {
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        /* ======================================================
+           APP SHELL
+        ====================================================== */
+
+        .app {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            min-height: 100dvh;
+            padding: 0 17px calc(114px + var(--safe-bottom));
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            padding: calc(14px + var(--safe-top)) 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(11, 11, 18, .9);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(167, 139, 250, .08);
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0;
+            text-align: left;
+        }
+
+        .brand-logo {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 0 9px rgba(139, 92, 246, .35));
+        }
+
+        .brand-fallback {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            display: grid;
+            place-items: center;
+            color: var(--purple-pale);
+            font: 900 25px Georgia, serif;
+            text-shadow: 0 0 14px var(--purple);
+        }
+
+        .brand-fallback::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            transform: rotate(45deg);
+            background: linear-gradient(135deg, #3C226C, #1B1232);
+            border: 1.5px solid #A78BFA;
+            box-shadow: 0 0 18px rgba(139, 92, 246, .25);
+            border-radius: 7px;
+            z-index: -1;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 850;
+            letter-spacing: -.5px;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            display: block;
+            color: var(--purple-light);
+            font-size: 9px;
+            font-weight: 750;
+            letter-spacing: 2.7px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-balance {
+            border: 1px solid rgba(139, 92, 246, .28);
+            background: rgba(139, 92, 246, .09);
+            border-radius: 13px;
+            padding: 9px 11px;
+            font-weight: 750;
+            font-size: 13px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            color: var(--purple-pale);
+        }
+
+        .avatar {
+            height: 38px;
+            width: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(167, 139, 250, .35);
+            background: linear-gradient(135deg, #51338D, #291B48);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #E4D9FF;
+            font-weight: 800;
+            overflow: hidden;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar.large {
+            width: 80px;
+            height: 80px;
+            font-size: 28px;
+            border: 2px solid var(--purple);
+            box-shadow: 0 0 25px rgba(139, 92, 246, .3);
+        }
+
+        .connection {
+            color: var(--muted);
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin: 0 0 17px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: rgba(139, 92, 246, .045);
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--purple-light);
+            box-shadow: 0 0 9px currentColor;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .dot.online { background: var(--green); color: var(--green); }
+        .dot.offline { background: var(--purple-light); color: var(--purple-light); }
+
+        .page {
+            animation: pageIn .33s ease both;
+        }
+
+        @keyframes pageIn {
+            from { opacity: 0; transform: translateY(13px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-heading {
+            margin-bottom: 20px;
+        }
+
+        .page-heading p {
+            font-size: 13px;
+            margin-top: 6px;
+            color: var(--muted);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 25px 0 14px;
+        }
+
+        .text-button {
+            color: var(--purple-light);
+            font-size: 13px;
+            font-weight: 650;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 0;
+        }
+
+        .panel {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 17px;
+            box-shadow: var(--shadow);
+            min-width: 0;
+        }
+
+        .panel.soft {
+            box-shadow: none;
+            background: rgba(23, 21, 34, .78);
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 16px;
+            font-weight: 750;
+            margin-bottom: 15px;
+        }
+
+        .panel-title .icon {
+            color: var(--purple-light);
+        }
+
+        /* ======================================================
+           HERO
+        ====================================================== */
+
+        .hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            min-height: 218px;
+            border-radius: 25px;
+            border: 1px solid rgba(167, 139, 250, .3);
+            background:
+                radial-gradient(ellipse at 85% 55%, rgba(139, 92, 246, .41), transparent 48%),
+                linear-gradient(118deg, #24183F 0%, #1A1133 52%, #331767 100%);
+            padding: 22px;
+            box-shadow: 0 16px 40px rgba(48, 20, 105, .2);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: .35;
+            background-image:
+                radial-gradient(circle, #D8C5FF 1px, transparent 1.5px),
+                radial-gradient(circle, #AD83FF 1px, transparent 1.5px);
+            background-size: 73px 66px, 49px 82px;
+            background-position: 15px 25px, 6px 9px;
+            mask-image: linear-gradient(90deg, transparent, black);
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 67%;
+        }
+
+        .hero-eyebrow {
+            color: var(--purple-pale);
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 13px;
+        }
+
+        .hero-balance {
+            font-size: clamp(28px, 8vw, 43px);
+            font-weight: 850;
+            letter-spacing: -1.6px;
+            line-height: 1.15;
+            overflow-wrap: anywhere;
+        }
+
+        .hero-balance span {
+            color: var(--purple-light);
+            font-size: .65em;
+            letter-spacing: -.5px;
+        }
+
+        .hero-description {
+            color: #BFB3D9;
+            font-size: 12px;
+            margin-top: 8px;
+            max-width: 210px;
+        }
+
+        .hero-art {
+            position: absolute;
+            right: -20px;
+            top: 0;
+            width: 52%;
+            height: 100%;
+            display: grid;
+            place-items: center;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-crystal {
+            width: 88%;
+            max-width: 205px;
+            height: 92%;
+            animation: floating 5s ease-in-out infinite;
+            filter: drop-shadow(0 0 19px rgba(163, 117, 255, .45));
+        }
+
+        .orbit {
+            position: absolute;
+            width: 80%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 1px solid rgba(213, 193, 255, .2);
+            transform: rotate(-35deg) scaleY(.55);
+        }
+
+        .orbit.second {
+            transform: rotate(35deg) scaleY(.55);
+            width: 92%;
+        }
+
+        .orbit::before {
+            content: "";
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #E8DAFF;
+            left: 12%;
+            top: 12%;
+            box-shadow: 0 0 12px #A78BFA;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(3px) rotate(-2deg); }
+            50% { transform: translateY(-7px) rotate(2deg); }
+        }
+
+        .rate-panel {
+            margin-top: 13px;
+            display: grid;
+            grid-template-columns: 1fr 1px 1fr;
+            gap: 12px;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .rate-separator {
+            width: 1px;
+            height: 35px;
+            background: var(--border);
+        }
+
+        .rate-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rate-item strong {
+            font-size: 15px;
+            display: block;
+        }
+
+        .rate-item small {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .icon-box {
+            background: rgba(139, 92, 246, .12);
+            border: 1px solid rgba(167, 139, 250, .17);
+            color: var(--purple-light);
+            height: 39px;
+            width: 39px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .currency-star {
+            fill: currentColor;
+            stroke: none;
+            color: #BAA3FF;
+        }
+
+        /* ======================================================
+           BUTTONS
+        ====================================================== */
+
+        .btn {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 17px;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 14px;
+            line-height: 1.3;
+            border: 1px solid transparent;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(110deg, #8B5CF6, #713AD8);
+            color: white;
+            box-shadow: 0 6px 22px rgba(139, 92, 246, .23),
+                        inset 0 1px 0 rgba(255,255,255,.16);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(110deg, #9E76FF, #8248E7);
+            box-shadow: 0 7px 27px rgba(139, 92, 246, .38);
+        }
+
+        .btn-secondary {
+            background: rgba(139, 92, 246, .11);
+            border-color: rgba(167, 139, 250, .24);
+            color: var(--purple-pale);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: rgba(139, 92, 246, .19);
+            border-color: rgba(167, 139, 250, .5);
+        }
+
+        .btn-ghost {
+            background: rgba(255,255,255,.035);
+            border-color: var(--border);
+            color: #D5CFE6;
+        }
+
+        .btn-success {
+            background: rgba(86, 218, 176, .12);
+            border-color: rgba(86, 218, 176, .25);
+            color: var(--green);
+        }
+
+        .btn-danger {
+            background: rgba(247, 129, 154, .09);
+            border-color: rgba(247, 129, 154, .25);
+            color: var(--red);
+        }
+
+        .btn-sm {
+            min-height: 36px;
+            padding: 9px 13px;
+            font-size: 12px;
+            border-radius: 11px;
+        }
+
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            display: inline-grid;
+            place-items: center;
+            color: var(--muted);
+            background: rgba(255,255,255,.04);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-icon:hover {
+            color: var(--white);
+            background: rgba(139, 92, 246, .14);
+        }
+
+        .hero .btn {
+            margin-top: 20px;
+            min-height: 42px;
+            padding: 11px 16px;
+            font-size: 13px;
+        }
+
+        /* ======================================================
+           SHOP
+        ====================================================== */
+
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .package {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% -15%, rgba(139, 92, 246, .16), transparent 63%),
+                linear-gradient(160deg, #1C192B, #15131F);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 16px 13px 13px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
+            text-align: center;
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+
+        .package:hover {
+            border-color: rgba(167, 139, 250, .45);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(91, 33, 182, .13);
+        }
+
+        .package.featured {
+            border-color: rgba(139, 92, 246, .65);
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, .28), transparent 70%),
+                linear-gradient(145deg, #261C40, #171421);
+            box-shadow: 0 0 25px rgba(139, 92, 246, .09);
+        }
+
+        .package::after {
+            position: absolute;
+            content: "";
+            top: -70px;
+            right: -60px;
+            background: rgba(167, 139, 250, .04);
+            width: 150px;
+            height: 150px;
+            transform: rotate(45deg);
+            z-index: -1;
+        }
+
+        .package-art {
+            width: 90px;
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 5px 0 6px;
+        }
+
+        .package-art svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 7px 12px rgba(139, 92, 246, .28));
+            transition: transform .35s ease;
+        }
+
+        .package:hover .package-art svg {
+            transform: scale(1.08) translateY(-3px);
+        }
+
+        .package-amount {
+            font-weight: 850;
+            font-size: clamp(18px, 5vw, 23px);
+            letter-spacing: -.6px;
+            white-space: nowrap;
+        }
+
+        .package-amount span {
+            color: var(--purple-light);
+            font-size: .75em;
+        }
+
+        .package-prices {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 10px 0 14px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .package-prices .star-price {
+            color: var(--purple-pale);
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+            font-weight: 750;
+            font-size: 14px;
+        }
+
+        .package .btn {
+            width: 100%;
+            margin-top: auto;
+            min-height: 39px;
+            font-size: 13px;
+            padding: 10px 8px;
+            border-radius: 12px;
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #7742DB;
+            color: #FFF;
+            font-size: 9px;
+            letter-spacing: .5px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 7px;
+            z-index: 2;
+        }
+
+        .custom-card {
+            position: relative;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 17px 10px;
+            background: rgba(139, 92, 246, .045);
+            border: 1px dashed rgba(167, 139, 250, .36);
+            color: var(--purple-light);
+            border-radius: 20px;
+            min-height: 200px;
+        }
+
+        .custom-card:hover {
+            background: rgba(139, 92, 246, .10);
+        }
+
+        .custom-icon {
+            display: grid;
+            place-items: center;
+            width: 57px;
+            height: 57px;
+            border-radius: 18px;
+            border: 1px solid rgba(167, 139, 250, .25);
+            background: rgba(139, 92, 246, .12);
+        }
+
+        .price-preview {
+            padding: 15px;
+            background: rgba(139, 92, 246, .055);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .price-preview strong {
+            font-size: 20px;
+            color: var(--purple-pale);
+            letter-spacing: -.5px;
+            overflow-wrap: anywhere;
+        }
+
+        .quick-amounts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .chip {
+            padding: 8px 11px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--muted);
+            font-size: 12px;
+            border-radius: 11px;
+            white-space: nowrap;
+        }
+
+        .chip.active, .chip:hover {
+            background: rgba(139, 92, 246, .18);
+            color: var(--purple-pale);
+            border-color: rgba(139, 92, 246, .4);
+        }
+
+        /* ======================================================
+           FORMS
+        ====================================================== */
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .field > label, .field-label {
+            font-size: 12px;
+            color: #CAC2DD;
+            font-weight: 600;
+        }
+
+        input:not([type="checkbox"]), textarea, select {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid rgba(167, 139, 250, .19);
+            background: #100F19;
+            border-radius: 13px;
+            padding: 13px 14px;
+            color: var(--white);
+            outline: none;
+            font-size: 16px;
+            transition: border .2s ease, box-shadow .2s ease;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        select {
+            appearance: auto;
+        }
+
+        input:not([type="checkbox"]):focus, textarea:focus, select:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, .11);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #655E7C;
+        }
+
+        input:disabled {
+            opacity: .55;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap input {
+            padding-right: 55px;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--purple-light);
+            font-weight: 750;
+        }
+
+        .switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 8px 0;
+        }
+
+        .switch {
+            display: inline-block;
+            width: 46px;
+            height: 27px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .switch span {
+            display: block;
+            width: 46px;
+            height: 27px;
+            background: #373246;
+            border-radius: 30px;
+            position: relative;
+            pointer-events: none;
+            transition: background .25s;
+        }
+
+        .switch span::after {
+            content: "";
+            width: 21px;
+            height: 21px;
+            position: absolute;
+            left: 3px;
+            top: 3px;
+            border-radius: 50%;
+            background: #E4DFF0;
+            transition: transform .25s ease;
+        }
+
+        .switch input:checked + span {
+            background: var(--purple);
+        }
+
+        .switch input:checked + span::after {
+            transform: translateX(19px);
+            background: white;
+        }
+
+        .switch input:focus-visible + span {
+            outline: 2px solid var(--purple-light);
+            outline-offset: 3px;
+        }
+
+        .notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 13px;
+            font-size: 12px;
+            border: 1px solid rgba(139, 92, 246, .2);
+            border-radius: 14px;
+            color: #C2B6DB;
+            background: rgba(139, 92, 246, .065);
+            line-height: 1.6;
+        }
+
+        .notice .icon {
+            color: var(--purple-light);
+            margin-top: 1px;
+        }
+
+        .notice.error {
+            background: rgba(247, 129, 154, .06);
+            border-color: rgba(247, 129, 154, .18);
+            color: #F5ADBD;
+        }
+
+        .notice.success {
+            background: rgba(86, 218, 176, .07);
+            border-color: rgba(86, 218, 176, .18);
+            color: var(--green);
+        }
+
+        /* ======================================================
+           PROFILE / HISTORY / TOP
+        ====================================================== */
+
+        .profile-card {
+            text-align: center;
+            padding: 26px 18px;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, .22), transparent 75%),
+                var(--surface);
+        }
+
+        .profile-card .avatar {
+            margin-bottom: 13px;
+        }
+
+        .profile-card h2 {
+            font-size: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-id {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 12px;
+            border-radius: 10px;
+            padding: 6px 10px;
+            margin-top: 11px;
+            background: rgba(255,255,255,.04);
+        }
+
+        .stat {
+            padding: 16px;
+            border-radius: 17px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            min-width: 0;
+        }
+
+        .stat-icon {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--purple-light);
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.6px;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 10px 0;
+            font-size: 13px;
+        }
+
+        .info-row + .info-row {
+            border-top: 1px solid rgba(167,139,250,.08);
+        }
+
+        .info-row > :first-child {
+            color: var(--muted);
+        }
+
+        .info-row > :last-child {
+            text-align: right;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            max-width: 65%;
+        }
+
+        .history-item {
+            width: 100%;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 17px;
+            text-align: left;
+        }
+
+        .history-item:hover {
+            background: var(--surface-2);
+            border-color: rgba(167,139,250,.3);
+        }
+
+        .history-item h3 {
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .history-item .right {
+            flex-shrink: 0;
+        }
+
+        .status {
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.35;
+            border-radius: 8px;
+            padding: 5px 8px;
+            display: inline-block;
+            margin-top: 5px;
+            max-width: 145px;
+            white-space: normal;
+        }
+
+        .status.paid {
+            color: var(--green);
+            background: rgba(86,218,176,.1);
+        }
+
+        .status.pending, .status.review {
+            color: var(--purple-light);
+            background: rgba(139,92,246,.12);
+        }
+
+        .status.rejected {
+            color: var(--red);
+            background: rgba(247,129,154,.1);
+        }
+
+        .status.cancelled {
+            color: var(--muted);
+            background: rgba(255,255,255,.05);
+        }
+
+        .empty {
+            padding: 37px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 21px;
+            background: var(--surface);
+        }
+
+        .empty-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 23px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+            color: var(--purple-light);
+            border: 1px solid rgba(167,139,250,.18);
+            background: rgba(139,92,246,.09);
+        }
+
+        .empty h3 {
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .empty p {
+            font-size: 13px;
+            color: var(--muted);
+            max-width: 280px;
+        }
+
+        .empty .btn {
+            margin-top: 20px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            padding: 0 0 12px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .top-hero {
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(139,92,246,.28), transparent 75%),
+                var(--surface);
+            text-align: center;
+            padding: 25px 18px;
+            border: 1px solid rgba(139,92,246,.27);
+            border-radius: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trophy {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 13px;
+            display: grid;
+            place-items: center;
+            color: #C5AFFF;
+            background: rgba(139,92,246,.12);
+            border: 1px solid rgba(167,139,250,.3);
+            border-radius: 50%;
+            box-shadow: 0 0 38px rgba(139,92,246,.2);
+        }
+
+        .trophy .icon {
+            width: 46px;
+            height: 46px;
+        }
+
+        .rank-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 16px;
+            border-radius: 18px;
+            min-width: 0;
+        }
+
+        .rank-card.rank-1 {
+            border-color: var(--purple);
+            background: linear-gradient(105deg, #2B1D4C, #1C162D);
+            box-shadow: 0 0 25px rgba(139,92,246,.2);
+        }
+
+        .rank-card.rank-2 {
+            border-color: rgba(204,210,229,.4);
+        }
+
+        .rank-card.rank-3 {
+            border-color: rgba(196,134,116,.42);
+        }
+
+        .rank-number {
+            width: 39px;
+            height: 39px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,.045);
+            font-weight: 850;
+            color: var(--muted);
+            flex-shrink: 0;
+            font-size: 17px;
+        }
+
+        .rank-1 .rank-number {
+            background: var(--purple);
+            color: white;
+            box-shadow: 0 0 17px rgba(139,92,246,.5);
+        }
+
+        .rank-2 .rank-number {
+            background: rgba(204,210,229,.13);
+            color: var(--silver);
+        }
+
+        .rank-3 .rank-number {
+            background: rgba(196,134,116,.13);
+            color: var(--bronze);
+        }
+
+        .rank-name {
+            font-weight: 750;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        /* ======================================================
+           SUPPORT
+        ====================================================== */
+
+        .support-card {
+            text-align: center;
+            padding: 33px 22px;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(139,92,246,.21), transparent 72%),
+                var(--surface);
+        }
+
+        .support-icon {
+            width: 97px;
+            height: 97px;
+            position: relative;
+            border: 1px solid rgba(167,139,250,.4);
+            background: linear-gradient(145deg, #3D2669, #251A43);
+            color: #D5C4FF;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 22px;
+            border-radius: 32px;
+            box-shadow: 0 0 35px rgba(139,92,246,.2);
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        .support-icon .icon {
+            height: 47px;
+            width: 47px;
+        }
+
+        .support-card h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .support-card p {
+            line-height: 1.7;
+            max-width: 310px;
+            margin: 0 auto;
+            color: var(--muted);
+        }
+
+        .support-user {
+            display: block;
+            margin: 22px 0;
+            color: var(--purple-light);
+            font-size: 18px;
+            font-weight: 750;
+            overflow-wrap: anywhere;
+        }
+
+        details.faq {
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+
+        details.faq:last-child {
+            border-bottom: 0;
+        }
+
+        details.faq summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        details.faq summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.faq summary::after {
+            content: "+";
+            color: var(--purple-light);
+            font-size: 22px;
+            font-weight: 400;
+        }
+
+        details.faq[open] summary::after {
+            content: "−";
+        }
+
+        details.faq p {
+            color: var(--muted);
+            font-size: 13px;
+            padding-top: 10px;
+            line-height: 1.7;
+        }
+
+        /* ======================================================
+           ADMIN
+        ====================================================== */
+
+        .admin-menu {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 3px 0 15px;
+            margin-top: 15px;
+            scrollbar-width: none;
+        }
+
+        .admin-menu::-webkit-scrollbar {
+            display: none;
+        }
+
+        .admin-tab {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            white-space: nowrap;
+            min-height: 39px;
+            padding: 10px 13px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 12px;
+            background: var(--surface);
+        }
+
+        .admin-tab.active {
+            background: rgba(139,92,246,.17);
+            border-color: rgba(139,92,246,.45);
+            color: var(--purple-pale);
+        }
+
+        .admin-package {
+            border: 1px solid var(--border);
+            background: rgba(11, 11, 18, .35);
+            border-radius: 15px;
+            padding: 13px;
+        }
+
+        .admin-package input {
+            font-size: 14px;
+            padding: 10px 11px;
+        }
+
+        .admin-package .grid-2 {
+            gap: 9px;
+        }
+
+        .admin-user {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 15px;
+        }
+
+        .bank-preview {
+            min-height: 175px;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 21px;
+            border-radius: 20px;
+            background: linear-gradient(120deg, #36225D, #25183F 65%, #4A267A);
+            border: 1px solid rgba(167,139,250,.35);
+        }
+
+        .bank-preview::after {
+            content: "";
+            width: 220px;
+            height: 220px;
+            position: absolute;
+            border: 1px solid rgba(220,205,255,.12);
+            border-radius: 50%;
+            right: -75px;
+            top: -32px;
+            box-shadow: 0 0 0 20px rgba(167,139,250,.04),
+                        0 0 0 40px rgba(167,139,250,.04);
+            z-index: -1;
+        }
+
+        .bank-number {
+            font-family: "Courier New", monospace;
+            font-size: clamp(15px, 4.5vw, 22px);
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 22px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .log-item {
+            padding: 15px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .log-values {
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--muted);
+            padding: 10px;
+            border-radius: 10px;
+            background: #110F1B;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        /* ======================================================
+           BOTTOM NAVIGATION
+        ====================================================== */
+
+        .bottom-nav {
+            position: fixed;
+            z-index: 50;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 760px;
+            padding: 8px 8px calc(9px + var(--safe-bottom));
+            display: flex;
+            align-items: stretch;
+            justify-content: space-around;
+            gap: 2px;
+            background: rgba(17, 15, 27, .96);
+            border-top: 1px solid rgba(167,139,250,.16);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            box-shadow: 0 -10px 35px rgba(0,0,0,.25);
+        }
+
+        .nav-item {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 2px 7px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #88829F;
+            border-radius: 14px;
+            position: relative;
+            font-size: 10px;
+            font-weight: 550;
+        }
+
+        .nav-item .icon {
+            width: 22px;
+            height: 22px;
+            transition: transform .2s ease;
+        }
+
+        .nav-item.active {
+            color: #B69BFF;
+            background: rgba(139,92,246,.1);
+        }
+
+        .nav-item.active::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            width: 25px;
+            height: 3px;
+            border-radius: 0 0 5px 5px;
+            background: var(--purple);
+            box-shadow: 0 0 11px var(--purple);
+        }
+
+        .nav-item.active .icon {
+            transform: translateY(-1px);
+            filter: drop-shadow(0 0 7px rgba(139,92,246,.4));
+        }
+
+        .nav-item span {
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ======================================================
+           MODALS / TOASTS
+        ====================================================== */
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 4, 12, .78);
+            z-index: 100;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 15px 0 0;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            animation: fadeIn .2s ease;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 550px;
+            border: 1px solid rgba(167,139,250,.23);
+            border-bottom: none;
+            background: #191625;
+            border-radius: 27px 27px 0 0;
+            padding: 10px 20px calc(22px + var(--safe-bottom));
+            max-height: 92dvh;
+            overflow-y: auto;
+            animation: modalIn .3s cubic-bezier(.2,.8,.2,1);
+            overscroll-behavior: contain;
+            box-shadow: 0 -15px 65px rgba(0,0,0,.4);
+        }
+
+        .modal-handle {
+            width: 38px;
+            height: 4px;
+            background: #48405F;
+            margin: 0 auto 17px;
+            border-radius: 10px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+        }
+
+        .payment-summary {
+            padding: 18px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: linear-gradient(115deg, #2C1F48, #201831);
+            margin-bottom: 16px;
+        }
+
+        .payment-summary .amount {
+            font-size: 28px;
+            font-weight: 850;
+            letter-spacing: -.6px;
+        }
+
+        .payment-summary .amount span {
+            color: var(--purple-light);
+        }
+
+        .payment-method {
+            padding: 15px;
+            width: 100%;
+            background: #211C31;
+            border: 1px solid rgba(167,139,250,.21);
+            border-radius: 17px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .payment-method:hover {
+            border-color: var(--purple);
+            background: #291E40;
+        }
+
+        .payment-method strong {
+            font-size: 15px;
+        }
+
+        .payment-method .price {
+            font-weight: 750;
+            font-size: 15px;
+            color: var(--purple-pale);
+        }
+
+        .toast-container {
+            position: fixed;
+            z-index: 300;
+            top: calc(17px + var(--safe-top));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(92%, 450px);
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: #29223F;
+            color: var(--white);
+            box-shadow: 0 12px 40px rgba(0,0,0,.4);
+            border: 1px solid rgba(167,139,250,.32);
+            padding: 14px 16px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 13px;
+            animation: toastIn .3s ease both;
+            pointer-events: auto;
+        }
+
+        .toast.success {
+            border-color: rgba(86,218,176,.4);
+        }
+
+        .toast.error {
+            border-color: rgba(247,129,154,.4);
+        }
+
+        .toast.success .icon { color: var(--green); }
+        .toast.error .icon { color: var(--red); }
+        .toast.info .icon { color: var(--purple-light); }
+
+        .toast.hiding {
+            animation: toastOut .3s ease both;
+        }
+
+        .success-animation {
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        .success-circle {
+            display: grid;
+            place-items: center;
+            width: 87px;
+            height: 87px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 1px solid rgba(86,218,176,.5);
+            color: var(--green);
+            background: rgba(86,218,176,.1);
+            box-shadow: 0 0 40px rgba(86,218,176,.18);
+            animation: successPop .55s cubic-bezier(.2,1.6,.4,1);
+        }
+
+        .success-circle .icon {
+            width: 44px;
+            height: 44px;
+        }
+
+        .splash {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background:
+                radial-gradient(ellipse at center, #251644 0%, #0B0B12 65%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity .4s ease, visibility .4s ease;
+        }
+
+        .splash.done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-crystal {
+            width: 128px;
+            height: 145px;
+            filter: drop-shadow(0 0 23px rgba(139,92,246,.6));
+            animation: floating 3.5s ease-in-out infinite;
+        }
+
+        .splash h1 {
+            font-size: 29px;
+            margin-top: 12px;
+        }
+
+        .loading-bar {
+            width: 130px;
+            height: 3px;
+            background: rgba(167,139,250,.14);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .loading-bar::before {
+            content: "";
+            display: block;
+            width: 50%;
+            height: 100%;
+            border-radius: 10px;
+            background: var(--purple-light);
+            animation: loading 1s ease-in-out infinite;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            border: 2px solid rgba(167,139,250,.2);
+            border-top-color: var(--purple-light);
+            animation: spin .75s linear infinite;
+            flex-shrink: 0;
+        }
+
+        .loading-panel {
+            padding: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted);
+        }
+
+        .footer {
+            color: #665F7B;
+            text-align: center;
+            margin: 27px 0 0;
+            font-size: 11px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes modalIn {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes toastOut {
+            to { opacity: 0; transform: translateY(-15px); }
+        }
+
+        @keyframes successPop {
+            from { transform: scale(.3); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes loading {
+            from { transform: translateX(-110%); }
+            to { transform: translateX(210%); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ======================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (min-width: 560px) {
+            .app { padding-left: 25px; padding-right: 25px; }
+            .packages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .hero { padding: 28px; }
+            .hero-art { right: 5%; width: 42%; }
+            .nav-item { font-size: 12px; }
+            .modal-backdrop { align-items: center; padding: 20px; }
+            .modal { border-radius: 25px; border-bottom: 1px solid var(--border); }
+            .modal-handle { display: none; }
+            .modal { padding: 23px; }
+            .brand-name { font-size: 21px; }
+        }
+
+        @media (min-width: 720px) {
+            .packages { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .bottom-nav {
+                border-radius: 22px 22px 0 0;
+                border-left: 1px solid var(--border);
+                border-right: 1px solid var(--border);
+            }
+        }
+
+        @media (max-width: 380px) {
+            .app { padding-left: 13px; padding-right: 13px; }
+            .brand-name { font-size: 17px; }
+            .brand-logo { width: 37px; height: 37px; }
+            .brand { gap: 7px; }
+            .header-balance { font-size: 11px; padding: 8px; }
+            .header-actions { gap: 6px; }
+            .header .avatar { width: 34px; height: 34px; }
+            .hero { padding: 18px; min-height: 210px; }
+            .hero-content { width: 72%; }
+            .nav-item { font-size: 9px; }
+            .nav-item .icon { width: 20px; height: 20px; }
+            .package { padding: 13px 10px 11px; }
+            .packages { gap: 10px; }
+            .rate-item { gap: 7px; }
+            .rate-item strong { font-size: 13px; }
+            .rate-item small { font-size: 10px; }
+            .rate-panel { padding: 12px; gap: 8px; }
+            .rate-item .icon-box { width: 32px; height: 32px; }
+            .panel { padding: 14px; }
+            .modal { padding-left: 15px; padding-right: 15px; }
+            .history-item { padding: 12px; gap: 9px; }
+            .history-item .icon-box { width: 34px; height: 34px; }
+            .status { font-size: 9px; }
+        }
+
+        @media (max-width: 340px) {
+            .header-balance { display: none; }
+            .nav-item { font-size: 8px; }
+            .hero-art { opacity: .7; }
+            .hero-content { width: 85%; }
+            .package-prices { gap: 4px; font-size: 11px; }
+            .stat-value { font-size: 19px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==========================================================
+     ВСТРОЕННЫЕ SVG-ИКОНКИ И КРИСТАЛЛЫ
+     Дополнительные файлы для оформления не требуются.
+=========================================================== -->
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"
+     style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+        <linearGradient id="gemMain" x1="0" x2=".8" y1="0" y2="1">
+            <stop offset="0%" stop-color="#EFE7FF"/>
+            <stop offset="40%" stop-color="#AF83FF"/>
+            <stop offset="100%" stop-color="#7436E0"/>
+        </linearGradient>
+
+        <linearGradient id="gemLeft" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#B895FF"/>
+            <stop offset="1" stop-color="#5723B9"/>
+        </linearGradient>
+
+        <linearGradient id="gemRight" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#9560F7"/>
+            <stop offset="1" stop-color="#361179"/>
+        </linearGradient>
+
+        <linearGradient id="gemBottom" x1="0" x2=".5" y1="0" y2="1">
+            <stop stop-color="#A077FF"/>
+            <stop offset="1" stop-color="#481798"/>
+        </linearGradient>
+
+        <radialGradient id="gemAura">
+            <stop stop-color="#A78BFA" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+        </radialGradient>
+
+        <symbol id="crystal" viewBox="0 0 100 125">
+            <path d="M50 3 84 32 91 71 50 122 9 71 16 32Z"
+                  fill="url(#gemMain)" stroke="#D4BBFF" stroke-width="1.3"/>
+            <path d="M50 3 16 32 32 45Z" fill="#E5D4FF"/>
+            <path d="M50 3 68 45 84 32Z" fill="#B995FF"/>
+            <path d="M50 3 32 45 68 45Z" fill="#C5A4FF"/>
+            <path d="M16 32 9 71 32 45Z" fill="#A47DFA"/>
+            <path d="M84 32 68 45 91 71Z" fill="#7041D9"/>
+            <path d="M9 71 32 45 50 122Z" fill="url(#gemLeft)"/>
+            <path d="M91 71 68 45 50 122Z" fill="url(#gemRight)"/>
+            <path d="M32 45 50 122 68 45Z" fill="url(#gemBottom)"/>
+            <path d="M32 45 50 58 68 45Z" fill="#C29CFF"/>
+            <path d="M9 71 32 45 26 78Z" fill="#B890FF" opacity=".6"/>
+            <path d="M68 45 91 71 74 78Z" fill="#A784FF" opacity=".6"/>
+            <path d="M32 45 50 3 68 45 50 122Z" fill="none"
+                  stroke="#E7DAFF" stroke-opacity=".58" stroke-width=".9"/>
+            <path d="M16 32 32 45 9 71M84 32 68 45 91 71M32 45H68"
+                  fill="none" stroke="#E5D4FF" stroke-width=".9" stroke-opacity=".7"/>
+            <path d="M24 32 43 14 32 40Z" fill="#FFF" opacity=".63"/>
+            <path d="M39 49 50 59 48 90Z" fill="#EBDDFF" opacity=".18"/>
+        </symbol>
+
+        <symbol id="gem-cluster" viewBox="0 0 160 140">
+            <ellipse cx="80" cy="111" rx="76" ry="28" fill="url(#gemAura)"/>
+            <g transform="translate(10 43) rotate(-23 35 43)">
+                <use href="#crystal" width="63" height="84"/>
+            </g>
+            <g transform="translate(88 45) rotate(24 32 44)">
+                <use href="#crystal" width="64" height="84"/>
+            </g>
+            <g transform="translate(37 3)">
+                <use href="#crystal" width="86" height="113"/>
+            </g>
+            <path d="M24 12V35M13 23H35M125 27V43M117 35H133"
+                  stroke="#E8D9FF" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="43" cy="13" r="2" fill="#D6BCFF"/>
+            <circle cx="139" cy="60" r="2" fill="#D6BCFF"/>
+        </symbol>
+
+        <symbol id="i-home" viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/>
+        </symbol>
+
+        <symbol id="i-shop" viewBox="0 0 24 24">
+            <path d="M4 7h16l1 13H3L4 7Z"/>
+            <path d="M8 9V6a4 4 0 0 1 8 0v3"/>
+        </symbol>
+
+        <symbol id="i-top" viewBox="0 0 24 24">
+            <path d="M7 3h10v6a5 5 0 0 1-10 0V3ZM12 14v5M7 21h10M9 19h6"/>
+            <path d="M7 5H3v2a5 5 0 0 0 5 5M17 5h4v2a5 5 0 0 1-5 5"/>
+        </symbol>
+
+        <symbol id="i-history" viewBox="0 0 24 24">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>
+            <path d="M12 7v5l3 2"/>
+        </symbol>
+
+        <symbol id="i-user" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>
+        </symbol>
+
+        <symbol id="i-users" viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="3.5"/>
+            <path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M16 4a4 4 0 0 1 0 8M18 14a6 6 0 0 1 4 6"/>
+        </symbol>
+
+        <symbol id="i-support" viewBox="0 0 24 24">
+            <path d="M3 13v-2a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-5"/>
+            <rect x="3" y="11" width="4" height="7" rx="2"/>
+            <rect x="17" y="11" width="4" height="7" rx="2"/>
+            <path d="M10 21h4"/>
+        </symbol>
+
+        <symbol id="i-settings" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="m9 3 .5-1h5L15 4l2 1 2-.5 2.5 4-1.5 1.5v3L21.5 15 19 19l-2-.5-2 1-.5 2.5h-5L9 19.5l-2-1-2 .5-2.5-4L4 13v-3L2.5 8.5 5 4.5 7 5l2-1Z"/>
+        </symbol>
+
+        <symbol id="i-gem" viewBox="0 0 24 24">
+            <path d="m3 8 4-5h10l4 5-9 13L3 8ZM3 8h18M7 3l3 5 2 13 2-13 3-5"/>
+        </symbol>
+
+        <symbol id="i-star" viewBox="0 0 24 24">
+            <path d="m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7.1-1Z"/>
+        </symbol>
+
+        <symbol id="i-card" viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <path d="M2 10h20M6 15h4M15 15h3"/>
+        </symbol>
+
+        <symbol id="i-wallet" viewBox="0 0 24 24">
+            <path d="M4 5h14a2 2 0 0 1 2 2v13H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h12"/>
+            <path d="M20 10h-5a3 3 0 0 0 0 6h5M15 13h1"/>
+        </symbol>
+
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+            <path d="M5 12h14m-6-6 6 6-6 6"/>
+        </symbol>
+
+        <symbol id="i-chevron" viewBox="0 0 24 24">
+            <path d="m9 5 7 7-7 7"/>
+        </symbol>
+
+        <symbol id="i-plus" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14"/>
+        </symbol>
+
+        <symbol id="i-close" viewBox="0 0 24 24">
+            <path d="m5 5 14 14M19 5 5 19"/>
+        </symbol>
+
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="m5 12 4 4L19 6"/>
+        </symbol>
+
+        <symbol id="i-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5M12 7h.01"/>
+        </symbol>
+
+        <symbol id="i-copy" viewBox="0 0 24 24">
+            <rect x="8" y="8" width="13" height="13" rx="2"/>
+            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+        </symbol>
+
+        <symbol id="i-shield" viewBox="0 0 24 24">
+            <path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6Z"/>
+            <path d="m8 12 3 3 5-6"/>
+        </symbol>
+
+        <symbol id="i-send" viewBox="0 0 24 24">
+            <path d="M22 3 2 11l8 3 3 8L22 3ZM10 14 22 3"/>
+        </symbol>
+
+        <symbol id="i-edit" viewBox="0 0 24 24">
+            <path d="m15 5 4 4M4 16 17 3l4 4L8 20l-5 1Z"/>
+        </symbol>
+
+        <symbol id="i-receipt" viewBox="0 0 24 24">
+            <path d="M5 3v18l3-2 4 2 4-2 3 2V3l-3 2-4-2-4 2Z"/>
+            <path d="M9 9h6M9 13h6"/>
+        </symbol>
+
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+            <path d="M20 7a9 9 0 0 0-16 3M20 3v5h-5M4 17a9 9 0 0 0 16-3M4 21v-5h5"/>
+        </symbol>
+
+        <symbol id="i-lock" viewBox="0 0 24 24">
+            <rect x="5" y="10" width="14" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+        </symbol>
+
+        <symbol id="i-chart" viewBox="0 0 24 24">
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+        </symbol>
+
+        <symbol id="i-search" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7"/>
+            <path d="m15 15 6 6"/>
+        </symbol>
+
+        <symbol id="i-clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+        </symbol>
+
+        <symbol id="i-log" viewBox="0 0 24 24">
+            <rect x="5" y="4" width="14" height="17" rx="2"/>
+            <rect x="9" y="2" width="6" height="4" rx="1"/>
+            <path d="M9 11h6M9 15h6"/>
+        </symbol>
+    </defs>
+</svg>
+
+<!-- Приветственный экран -->
+<div class="splash" id="splash">
+    <svg class="splash-crystal" viewBox="0 0 160 140" aria-hidden="true">
+        <use href="#gem-cluster"></use>
+    </svg>
+    <h1>Velsafar <span class="purple">Online</span></h1>
+    <div class="uppercase purple mt8">BC SHOP</div>
+    <div class="loading-bar"></div>
+    <p class="muted small mt16" id="splashText">Загрузка магазина...</p>
+</div>
+
+<!-- Основное приложение -->
+<div class="app">
+
+    <header class="header">
+        <button class="brand" data-nav="home" aria-label="Главная">
+
+            <!--
+                ЛОГОТИП:
+                Положите свой оригинальный logo.png рядом с index.html.
+                Изображение сохраняет пропорции и не обрезается.
+                Если изображения нет, отображается фиолетовая эмблема V.
+            -->
+            <div class="brand-logo">
+                <div class="brand-fallback" id="logoFallback">V</div>
+                <img src="logo.png"
+                     alt="Velsafar Online"
+                     id="gameLogo"
+                     hidden>
+            </div>
+
+            <div>
+                <div class="brand-name">
+                    Velsafar <span class="purple">Online</span>
+                </div>
+                <span class="brand-subtitle">BC SHOP</span>
+            </div>
+        </button>
+
+        <div class="header-actions">
+            <button class="header-balance" data-nav="shop" id="headerBalance">
+                <svg class="icon sm"><use href="#i-gem"></use></svg>
+                <span>0 BC</span>
+            </button>
+
+            <button class="avatar" id="headerAvatar" data-nav="profile"
+                    aria-label="Профиль">
+                <svg class="icon"><use href="#i-user"></use></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="connection" id="connectionStatus"></div>
+
+    <main id="main"></main>
+
+    <footer class="footer">
+        Velsafar Online · BC Shop
+        <div class="mt8" id="footerMode"></div>
+    </footer>
+</div>
+
+<!-- Нижняя навигация -->
+<nav class="bottom-nav" id="bottomNav" aria-label="Основное меню"></nav>
+
+<!-- Модальные окна -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" id="modal" role="dialog"
+             aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-handle"></div>
+        <div class="modal-header">
+            <h2 id="modalTitle"></h2>
+            <button class="btn-icon" data-action="close-modal" aria-label="Закрыть">
+                <svg class="icon"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <div id="modalBody"></div>
+    </section>
+</div>
+
+<div class="toast-container" id="toasts"
+     aria-live="polite" aria-atomic="false"></div>
+
+<script>
+"use strict";
+
+/* ==============================================================
+   VELSAFAR ONLINE — BC SHOP
+   ОДНОФАЙЛЬНЫЙ КЛИЕНТ TELEGRAM MINI APP
+   ==============================================================
+
+   ВАЖНО:
+
+   1. Этот HTML не содержит токен Telegram-бота.
+   2. Реальные платежи не имитируются.
+   3. Без сервера невозможно изменить настоящий баланс игрока.
+   4. Без сервера настройки сохраняются только в localStorage.
+   5. Локальная административная панель — редактор предпросмотра.
+      Она не предоставляет реальных прав администратора.
+   6. Telegram initDataUnsafe используется только для отображения.
+      Авторизацию обязан проверять сервер.
+   7. В Telegram цифровые игровые товары оплачиваются через XTR.
+      Банковский интерфейс предусмотрен для отдельного веб-магазина
+      вне Telegram, с учетом действующих правил платформ и платежей.
+   8. Для реального начисления BC нужна интеграция сервера магазина
+      с сервером Velsafar Online.
+   ============================================================== */
+
+const CONFIG = Object.freeze({
+    /*
+       ПОДКЛЮЧЕНИЕ СЕРВЕРА:
+
+       После создания защищенного backend API укажите его адрес.
+
+       Например:
+       API_BASE: "https://shop.example.com/api"
+
+       Пустая строка = автономный режим без платежей.
+    */
+
+    API_BASE: "",
+
+    /*
+       Показывать локальный редактор настроек в обычном браузере.
+       В Telegram он по умолчанию скрыт.
+
+       После подключения API права выдаются исключительно сервером.
+    */
+    LOCAL_ADMIN_PREVIEW: true,
+
+    /*
+       Банковская оплата доступна только в самостоятельном
+       веб-магазине вне Telegram и при поддержке backend.
+    */
+    EXTERNAL_WEB_CARD_ENABLED: false,
+
+    MAX_CUSTOM_BC: 100000000,
+    REQUEST_TIMEOUT: 15000,
+    REFRESH_INTERVAL: 30000,
+
+    STORAGE_KEY: "velsafar_shop_preview_v1"
+});
+
+const tg = window.Telegram?.WebApp || null;
+
+const isTelegram = Boolean(tg?.initData);
+const hasAPI = Boolean(CONFIG.API_BASE.trim());
+
+const $ = id => document.getElementById(id);
+
+const DEFAULT_SETTINGS = {
+    bcPerStar: 100,
+    bcPerUah: 100,
+    minimum: 1000,
+    customEnabled: true,
+    nickChangeEnabled: true,
+
+    packages: [
+        { id: "bc1000",   bc: 1000,   stars: null, uah: null, enabled: true },
+        { id: "bc2500",   bc: 2500,   stars: null, uah: null, enabled: true },
+        { id: "bc5000",   bc: 5000,   stars: null, uah: null, enabled: true },
+        { id: "bc10000",  bc: 10000,  stars: null, uah: null, enabled: true },
+        { id: "bc25000",  bc: 25000,  stars: null, uah: null, enabled: true },
+        { id: "bc50000",  bc: 50000,  stars: null, uah: null, enabled: true },
+        { id: "bc100000", bc: 100000, stars: null, uah: null, enabled: true }
+    ],
+
+    support: {
+        username: "VelsafarSupport",
+        enabled: true
+    },
+
+    bank: {
+        card: "",
+        recipient: "",
+        bankName: "",
+        comment: ""
+    }
+};
+
+const STATUS_LABELS = {
+    paid: "Успешно",
+    pending: "Ожидает оплаты",
+    review: "Ожидает проверки",
+    rejected: "Отклонено",
+    cancelled: "Отменено"
+};
+
+const ADMIN_TABS = [
+    ["overview", "Обзор", "chart"],
+    ["users", "Игроки", "users"],
+    ["orders", "Покупки", "receipt"],
+    ["reviews", "Заявки", "card"],
+    ["prices", "Цены BC", "gem"],
+    ["bank", "Реквизиты", "card"],
+    ["support", "Поддержка", "support"],
+    ["credit", "Начисление", "plus"],
+    ["ranking", "Рейтинг", "top"],
+    ["logs", "Журнал", "log"]
+];
+
+const state = {
+    page: "home",
+    adminTab: "overview",
+    filter: "all",
+
+    connected: false,
+    loading: false,
+    serverAdmin: false,
+    localAdmin: !hasAPI && !isTelegram && CONFIG.LOCAL_ADMIN_PREVIEW,
+
+    settings: clone(DEFAULT_SETTINGS),
+
+    user: {
+        id: null,
+        username: "",
+        firstName: "Гость",
+        lastName: "",
+        photoUrl: "",
+        nickname: "",
+        balance: 0,
+        totalStars: 0,
+        totalUah: 0,
+        totalBC: 0
+    },
+
+    orders: [],
+    ranking: [],
+
+    admin: {
+        users: [],
+        orders: [],
+        logs: [],
+        stats: {
+            totalUsers: 0,
+            totalOrders: 0,
+            totalStars: 0,
+            totalUah: 0,
+            totalBC: 0
+        }
+    },
+
+    search: "",
+    selectedPurchase: null,
+    checkingPayment: false,
+    busy: false,
+    previousFocus: null
+};
+
+/* ==============================================================
+   БАЗОВЫЕ ФУНКЦИИ
+============================================================== */
+
+function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+}
+
+function esc(value) {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+function icon(name, extra = "") {
+    return `<svg class="icon ${esc(extra)}" aria-hidden="true">
+        <use href="#i-${esc(name)}"></use>
+    </svg>`;
+}
+
+function gem(type = "crystal", cssClass = "") {
+    const cluster = type === "cluster";
+
+    return `<svg class="${esc(cssClass)}"
+        viewBox="${cluster ? "0 0 160 140" : "0 0 100 125"}"
+        aria-hidden="true">
+        <use href="#${cluster ? "gem-cluster" : "crystal"}"></use>
+    </svg>`;
+}
+
+function fmt(value) {
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) return "0";
+
+    return new Intl.NumberFormat("ru-RU", {
+        maximumFractionDigits: 2
+    }).format(number);
+}
+
+function money(value) {
+    return `${fmt(value)} грн`;
+}
+
+function dateTime(value) {
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "—";
+
+    return date.toLocaleString("ru-RU", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function isPositiveInteger(value, max = CONFIG.MAX_CUSTOM_BC) {
+    return Number.isSafeInteger(value) && value > 0 && value <= max;
+}
+
+function normalizeUsername(value) {
+    return String(value || "").trim().replace(/^@/, "");
+}
+
+function validUsername(value) {
+    return /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(value);
+}
+
+function validNickname(value) {
+    return /^[\p{L}\p{N}_-]{3,24}$/u.test(value);
+}
+
+function isAdmin() {
+    return state.localAdmin || (state.connected && state.serverAdmin);
+}
+
+function canUseCard() {
+    return !isTelegram &&
+           state.connected &&
+           CONFIG.EXTERNAL_WEB_CARD_ENABLED;
+}
+
+function initials() {
+    const first = state.user.firstName || state.user.username || "Г";
+
+    return first.slice(0, 2).toUpperCase();
+}
+
+function safeAvatarURL(url) {
+    try {
+        const parsed = new URL(url);
+
+        return parsed.protocol === "https:" ? parsed.href : "";
+    } catch {
+        return "";
+    }
+}
+
+function avatarContent() {
+    const url = safeAvatarURL(state.user.photoUrl);
+
+    if (url) {
+        return `<img src="${esc(url)}" alt="Аватар Telegram"
+                referrerpolicy="no-referrer"
+                data-avatar-image>`;
+    }
+
+    return esc(initials());
+}
+
+function displayName() {
+    return [state.user.firstName, state.user.lastName]
+        .filter(Boolean)
+        .join(" ") || "Игрок";
+}
+
+function usernameText() {
+    return state.user.username
+        ? "@" + state.user.username
+        : "Username не указан";
+}
+
+function notifyHaptic(type = "light") {
+    try {
+        if (!isTelegram) return;
+
+        if (["success", "error", "warning"].includes(type)) {
+            tg.HapticFeedback?.notificationOccurred(type);
+        } else {
+            tg.HapticFeedback?.impactOccurred(type);
+        }
+    } catch {}
+}
+
+function toast(message, type = "info") {
+    const element = document.createElement("div");
+    element.className = `toast ${type}`;
+    element.setAttribute("role", "status");
+
+    const name = type === "success"
+        ? "check"
+        : type === "error" ? "close" : "info";
+
+    element.innerHTML = icon(name) + `<span>${esc(message)}</span>`;
+
+    $("toasts").appendChild(element);
+
+    if (type === "error" || type === "success") {
+        notifyHaptic(type);
+    }
+
+    setTimeout(() => {
+        element.classList.add("hiding");
+        setTimeout(() => element.remove(), 310);
+    }, 3600);
+}
+
+function notice(text, type = "") {
+    return `<div class="notice ${esc(type)}">
+        ${icon(type === "success" ? "check" : "info", "sm")}
+        <div>${esc(text)}</div>
+    </div>`;
+}
+
+function emptyState(iconName, title, text, action = "") {
+    return `<div class="empty">
+        <div class="empty-icon">${icon(iconName, "xl")}</div>
+        <h3>${esc(title)}</h3>
+        <p>${esc(text)}</p>
+        ${action}
+    </div>`;
+}
+
+function statCard(iconName, value, label) {
+    return `<div class="stat">
+        <div class="stat-icon">${icon(iconName)}</div>
+        <div class="stat-value">${esc(value)}</div>
+        <div class="stat-label">${esc(label)}</div>
+    </div>`;
+}
+
+function infoRow(label, value) {
+    return `<div class="info-row">
+        <span>${esc(label)}</span>
+        <span>${esc(value)}</span>
+    </div>`;
+}
+
+function sectionHeading(title, extra = "") {
+    return `<div class="section-heading">
+        <h2>${esc(title)}</h2>
+        ${extra}
+    </div>`;
+}
+
+function pageHeading(title, description = "") {
+    return `<div class="page-heading">
+        <h1>${esc(title)}</h1>
+        ${description ? `<p>${esc(description)}</p>` : ""}
+    </div>`;
+}
+
+function toggleSwitch(id, checked, label) {
+    return `<label class="switch">
+        <input type="checkbox" id="${esc(id)}"
+            ${checked ? "checked" : ""}
+            aria-label="${esc(label)}">
+        <span></span>
+    </label>`;
+}
+
+function statusBadge(status) {
+    const safeStatus = Object.hasOwn(STATUS_LABELS, status)
+        ? status
+        : "pending";
+
+    return `<span class="status ${safeStatus}">
+        ${esc(STATUS_LABELS[safeStatus])}
+    </span>`;
+}
+
+function paymentLabel(method) {
+    if (method === "stars") return "Telegram Stars";
+    if (method === "card") return "Банковский перевод";
+    if (method === "manual") return "Начисление администратора";
+
+    return "Другая операция";
+}
+
+function orderAmount(order) {
+    if (order.method === "stars") return `${fmt(order.stars)} XTR`;
+    if (order.method === "card") return money(order.uah);
+    return "—";
+}
+
+async function copyText(value) {
+    if (!value) {
+        toast("Нет данных для копирования", "error");
+        return;
+    }
+
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(String(value));
+        } else {
+            const area = document.createElement("textarea");
+
+            area.value = String(value);
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+
+            const copied = document.execCommand("copy");
+
+            area.remove();
+
+            if (!copied) throw new Error();
+        }
+
+        toast("Скопировано", "success");
+    } catch {
+        toast("Не удалось скопировать. Скопируйте текст вручную.", "error");
+    }
+}
+
+/* ==============================================================
+   ЛОКАЛЬНОЕ ХРАНИЛИЩЕ
+
+   Сохраняются только настройки предпросмотра, ник и локальный
+   журнал. Балансы и покупки локально не создаются и не начисляются.
+============================================================== */
+
+function readLocal() {
+    if (hasAPI) return {};
+
+    try {
+        return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || "{}");
+    } catch {
+        return {};
+    }
+}
+
+function saveLocal() {
+    if (hasAPI) return false;
+
+    try {
+        const existing = readLocal();
+        const nicknames = existing.nicknames || {};
+
+        const profileKey = String(state.user.id || "guest");
+
+        nicknames[profileKey] = state.user.nickname;
+
+        const data = {
+            settings: state.settings,
+            nicknames,
+            logs: state.admin.logs.slice(0, 250)
+        };
+
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(data));
+
+        return true;
+    } catch {
+        toast("Браузер не разрешает локальное сохранение", "error");
+        return false;
+    }
+}
+
+function normalizeSettings(raw) {
+    const settings = clone(DEFAULT_SETTINGS);
+
+    if (!raw || typeof raw !== "object") return settings;
+
+    for (const key of ["bcPerStar", "bcPerUah", "minimum"]) {
+        if (isPositiveInteger(Number(raw[key]))) {
+            settings[key] = Number(raw[key]);
+        }
+    }
+
+    for (const key of ["customEnabled", "nickChangeEnabled"]) {
+        if (typeof raw[key] === "boolean") {
+            settings[key] = raw[key];
+        }
+    }
+
+    if (Array.isArray(raw.packages)) {
+        settings.packages = raw.packages
+            .filter(p => p && isPositiveInteger(Number(p.bc)))
+            .slice(0, 50)
+            .map((p, index) => ({
+                id: String(p.id || `package_${index}`),
+                bc: Number(p.bc),
+
+                stars: p.stars !== null &&
+                       p.stars !== undefined &&
+                       isPositiveInteger(Number(p.stars))
+                    ? Number(p.stars)
+                    : null,
+
+                uah: p.uah !== null &&
+                     p.uah !== undefined &&
+                     Number.isFinite(Number(p.uah)) &&
+                     Number(p.uah) > 0
+                    ? Number(p.uah)
+                    : null,
+
+                enabled: p.enabled !== false
+            }));
+    }
+
+    if (raw.support) {
+        const username = normalizeUsername(raw.support.username);
+
+        settings.support = {
+            username: validUsername(username)
+                ? username
+                : DEFAULT_SETTINGS.support.username,
+
+            enabled: raw.support.enabled !== false
+        };
+    }
+
+    if (raw.bank) {
+        settings.bank = {
+            card: String(raw.bank.card || "").replace(/\D/g, "").slice(0, 19),
+            recipient: String(raw.bank.recipient || "").slice(0, 100),
+            bankName: String(raw.bank.bankName || "").slice(0, 80),
+            comment: String(raw.bank.comment || "").slice(0, 250)
+        };
+    }
+
+    return settings;
+}
+
+function loadLocal() {
+    const local = readLocal();
+
+    state.settings = normalizeSettings(local.settings);
+
+    state.user.nickname = String(
+        local.nicknames?.[String(state.user.id || "guest")] || ""
+    ).slice(0, 24);
+
+    if (state.localAdmin && Array.isArray(local.logs)) {
+        state.admin.logs = local.logs.slice(0, 250);
+    }
+}
+
+function localLog(action, oldValue, newValue) {
+    if (!state.localAdmin) return;
+
+    state.admin.logs.unshift({
+        id: `local_${Date.now()}`,
+        adminId: "LOCAL",
+        username: "Локальный редактор",
+        action,
+        oldValue,
+        newValue,
+        createdAt: new Date().toISOString()
+    });
+
+    state.admin.logs = state.admin.logs.slice(0, 250);
+}
+
+function maskCard(card) {
+    const digits = String(card || "").replace(/\D/g, "");
+
+    if (!digits) return "Не задана";
+
+    return `•••• •••• •••• ${digits.slice(-4)}`;
+}
+
+/* ==============================================================
+   TELEGRAM
+============================================================== */
+
+function initTelegram() {
+    try {
+        tg?.ready();
+        tg?.expand();
+
+        if (isTelegram) {
+            tg.setHeaderColor?.("#0B0B12");
+            tg.setBackgroundColor?.("#0B0B12");
+
+            if (tg.isVersionAtLeast?.("7.10")) {
+                tg.setBottomBarColor?.("#110F1B");
+            }
+        }
+
+        const profile = tg?.initDataUnsafe?.user;
+
+        if (profile) {
+            state.user.id = profile.id;
+            state.user.username = profile.username || "";
+            state.user.firstName = profile.first_name || "Игрок";
+            state.user.lastName = profile.last_name || "";
+            state.user.photoUrl = profile.photo_url || "";
+        }
+
+        tg?.BackButton?.onClick(() => {
+            if (!$("modalBackdrop").hidden) {
+                closeModal();
+            } else if (state.page !== "home") {
+                navigate("home");
+            }
+        });
+    } catch (error) {
+        console.warn("Telegram SDK недоступен:", error.message);
+    }
+}
+
+function updateTelegramBackButton() {
+    try {
+        if (!isTelegram) return;
+
+        if (state.page !== "home" || !$("modalBackdrop").hidden) {
+            tg.BackButton?.show();
+        } else {
+            tg.BackButton?.hide();
+        }
+    } catch {}
+}
+
+/* ==============================================================
+   API — ТОЧКИ ПОДКЛЮЧЕНИЯ СЕРВЕРА
+   ==============================================================
+
+   Пример обязательных маршрутов:
+
+   GET    /bootstrap
+   GET    /orders
+   GET    /orders/:id
+   GET    /ranking
+   PATCH  /profile/nickname
+
+   POST   /payments/stars
+   POST   /payments/card
+   POST   /payments/card/:id/submitted
+
+   GET    /admin/dashboard
+   PATCH  /admin/settings/prices
+   PATCH  /admin/settings/support
+   PATCH  /admin/settings/bank
+   POST   /admin/credits
+   POST   /admin/orders/:id/approve
+   POST   /admin/orders/:id/reject
+
+   Все запросы Telegram отправляют оригинальное initData в заголовке:
+
+      X-Telegram-Init-Data
+
+   Сервер обязан:
+   - Проверить подпись initData и срок действия auth_date.
+   - Определить пользователя из проверенных данных.
+   - Проверять права администратора на каждом admin-маршруте.
+   - Самостоятельно рассчитывать цены и минимальную сумму.
+   - Создавать неизменяемый снимок цены в каждом заказе.
+   - Проверять владельца каждого заказа.
+   - Использовать уникальный ID платежа и транзакции базы данных.
+   - Исключать повторное начисление.
+   - Отправлять уведомления администраторам через Bot API.
+   - Не доверять балансу или статусу из браузера.
+   - Для отдельного веб-магазина использовать собственную
+     безопасную серверную авторизацию.
+
+   Пример ответа GET /bootstrap:
+
+   {
+     "user":{
+       "id":123456789,
+       "username":"player",
+       "firstName":"Player",
+       "nickname":"VelsafarPlayer",
+       "photoUrl":"",
+       "balance":0,
+       "totalBC":0,
+       "totalStars":0,
+       "totalUah":0
+     },
+     "settings":{ ... },
+     "orders":[],
+     "ranking":[],
+     "isAdmin":false
+   }
+
+   Пример ответа POST /payments/stars:
+
+   {
+     "orderId":"123456",
+     "invoiceUrl":"https://t.me/$...",
+     "stars":10,
+     "bc":1000
+   }
+
+   Invoice создаётся сервером через Telegram Bot API:
+   createInvoiceLink, currency "XTR", provider_token "".
+
+   Серверный бот обрабатывает pre_checkout_query и successful_payment.
+   Только successful_payment после всех проверок может приводить
+   к реальному начислению BC.
+============================================================== */
+
+async function api(path, options = {}) {
+    if (!hasAPI) {
+        throw new Error("Сервер магазина пока не подключён.");
+    }
+
+    const base = CONFIG.API_BASE.replace(/\/+$/, "");
+
+    const controller = new AbortController();
+    const timeout = setTimeout(
+        () => controller.abort(),
+        CONFIG.REQUEST_TIMEOUT
+    );
+
+    try {
+        const headers = {
+            "Accept": "application/json",
+            ...options.headers
+        };
+
+        if (options.body !== undefined) {
+            headers["Content-Type"] = "application/json";
+        }
+
+        if (isTelegram) {
+            headers["X-Telegram-Init-Data"] = tg.initData;
+        }
+
+        const response = await fetch(base + path, {
+            method: options.method || "GET",
+            credentials: "include",
+            cache: "no-store",
+            headers,
+            signal: controller.signal,
+            body: options.body === undefined
+                ? undefined
+                : JSON.stringify(options.body)
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            if (response.status === 401 || response.status === 403) {
+                state.serverAdmin = false;
+            }
+
+            throw new Error(
+                data.message ||
+                `Сервер вернул ошибку ${response.status}`
+            );
+        }
+
+        return data;
+    } catch (error) {
+        if (error.name === "AbortError") {
+            throw new Error("Сервер не ответил вовремя. Повторите попытку.");
+        }
+
+        throw error;
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+function applyBootstrap(data) {
+    if (!data?.user || !data?.settings) {
+        throw new Error("Сервер вернул неполные данные.");
+    }
+
+    state.user = {
+        ...state.user,
+        ...data.user
+    };
+
+    state.settings = normalizeSettings(data.settings);
+    state.orders = Array.isArray(data.orders) ? data.orders : [];
+    state.ranking = Array.isArray(data.ranking) ? data.ranking : [];
+    state.serverAdmin = data.isAdmin === true;
+    state.connected = true;
+
+    if (!state.serverAdmin) {
+        state.admin.users = [];
+        state.admin.orders = [];
+        state.admin.logs = [];
+    }
+}
+
+async function refreshData({ silent = false, redraw = true } = {}) {
+    if (!hasAPI || state.loading) return false;
+
+    state.loading = true;
+
+    try {
+        const oldOrders = state.orders.map(o => ({
+            id: String(o.id),
+            status: o.status
+        }));
+
+        const data = await api("/bootstrap");
+
+        applyBootstrap(data);
+
+        updateHeader();
+
+        if (redraw) render();
+
+        if (!state.checkingPayment) {
+            const becamePaid = state.orders.find(order =>
+                order.status === "paid" &&
+                oldOrders.some(previous =>
+                    previous.id === String(order.id) &&
+                    previous.status !== "paid"
+                )
+            );
+
+            if (becamePaid) {
+                toast(
+                    `Покупка подтверждена: ${fmt(becamePaid.bc)} BC`,
+                    "success"
+                );
+            }
+        }
+
+        return true;
+    } catch (error) {
+        state.connected = false;
+        state.serverAdmin = false;
+
+        updateHeader();
+
+        if (!silent) {
+            toast(error.message, "error");
+        }
+
+        if (redraw) render();
+
+        return false;
+    } finally {
+        state.loading = false;
+    }
+}
+
+async function loadAdminData() {
+    if (!state.connected || !state.serverAdmin) return;
+
+    try {
+        const data = await api("/admin/dashboard");
+
+        state.admin = {
+            users: Array.isArray(data.users) ? data.users : [],
+            orders: Array.isArray(data.orders) ? data.orders : [],
+            logs: Array.isArray(data.logs) ? data.logs : [],
+            stats: {
+                ...state.admin.stats,
+                ...(data.stats || {})
+            }
+        };
+
+        if (data.settings) {
+            state.settings = normalizeSettings(data.settings);
+        }
+
+        if (state.page === "admin" && isAdmin()) {
+            renderAdminBody();
+        }
+    } catch (error) {
+        toast(error.message, "error");
+    }
+}
+
+/* ==============================================================
+   ЦЕНЫ И ПАКЕТЫ
+============================================================== */
+
+function calculatePrice(bc, pack = null) {
+    const settings = state.settings;
+
+    /*
+       Telegram XTR является целочисленной валютой.
+       Для произвольных количеств дробные Stars округляются вверх.
+
+       Например:
+       1000 BC = 10 Stars
+       1001 BC = 11 Stars
+       1001 BC = 10,01 грн
+
+       Окончательную стоимость подтверждает сервер.
+    */
+
+    const stars = pack?.stars != null
+        ? Number(pack.stars)
+        : Math.ceil(bc / settings.bcPerStar);
+
+    const uah = pack?.uah != null
+        ? Number(pack.uah)
+        : Math.ceil(bc * 100 / settings.bcPerUah) / 100;
+
+    return { stars, uah };
+}
+
+function availablePackages() {
+    return state.settings.packages.filter(pack =>
+        pack.enabled &&
+        pack.bc >= state.settings.minimum
+    );
+}
+
+function renderPackage(pack, index) {
+    const price = calculatePrice(pack.bc, pack);
+    const featured = pack.bc === 10000;
+
+    const art = pack.bc >= 5000
+        ? gem("cluster")
+        : gem("crystal");
+
+    const artScale = pack.bc < 2500 ? .72 : pack.bc < 5000 ? .87 : 1;
+
+    return `<article class="package ${featured ? "featured" : ""}">
+        ${featured ? `<div class="package-badge">ВЫБОР</div>` : ""}
+
+        <div class="package-art"
+             style="transform:scale(${artScale})">
+            ${art}
+        </div>
+
+        <div class="package-amount">
+            ${fmt(pack.bc)} <span>BC</span>
+        </div>
+
+        <div class="package-prices">
+            <span class="star-price">
+                ${icon("star", "sm currency-star")}
+                ${fmt(price.stars)}
+            </span>
+            <span>·</span>
+            <span>${money(price.uah)}</span>
+        </div>
+
+        <button class="btn ${featured ? "btn-primary" : "btn-secondary"}"
+                data-action="buy-package"
+                data-id="${esc(pack.id)}">
+            Купить
+            ${icon("arrow", "sm")}
+        </button>
+    </article>`;
+}
+
+function ratePanel() {
+    const s = state.settings;
+
+    return `<div class="panel rate-panel">
+        <div class="rate-item">
+            <div class="icon-box">${icon("star", "currency-star")}</div>
+            <div>
+                <strong>${fmt(s.bcPerStar)} BC</strong>
+                <small>за 1 Star</small>
+            </div>
+        </div>
+
+        <div class="rate-separator"></div>
+
+        <div class="rate-item">
+            <div class="icon-box">${icon("card")}</div>
+            <div>
+                <strong>${fmt(s.bcPerUah)} BC</strong>
+                <small>за 1 гривну</small>
+            </div>
+        </div>
+    </div>`;
+}
+
+function customPurchasePanel() {
+    const minimum = state.settings.minimum;
+
+    if (!state.settings.customEnabled) return "";
+
+    return `<div class="panel" id="customPanel">
+        <div class="panel-title">
+            ${icon("edit")}
+            Произвольное количество
+        </div>
+
+        <div class="field">
+            <label for="customBC">Количество игровой валюты</label>
+
+            <div class="input-wrap">
+                <input id="customBC"
+                       type="number"
+                       inputmode="numeric"
+                       min="${minimum}"
+                       max="${CONFIG.MAX_CUSTOM_BC}"
+                       step="1"
+                       value="${minimum}"
+                       placeholder="Введите количество BC">
+
+                <span class="input-suffix">BC</span>
+            </div>
+
+            <small class="muted">
+                Минимальная покупка — ${fmt(minimum)} BC
+            </small>
+        </div>
+
+        <div class="quick-amounts">
+            ${[1000, 5000, 10000, 25000].map(amount => `
+                <button class="chip" data-action="add-bc"
+                        data-amount="${amount}">
+                    +${fmt(amount)}
+                </button>
+            `).join("")}
+        </div>
+
+        <div id="customPrice" class="price-preview"></div>
+
+        <button class="btn btn-primary full"
+                id="customBuyButton"
+                data-action="buy-custom">
+            ${icon("shop")}
+            Перейти к покупке
+        </button>
+
+        <p class="tiny muted mt12">
+            Telegram Stars оплачиваются целым числом.
+            Дробная стоимость округляется вверх до целой Star.
+        </p>
+    </div>`;
+}
+
+function updateCustomPrice() {
+    const input = $("customBC");
+
+    if (!input || !$("customPrice")) return;
+
+    const bc = Number(input.value);
+
+    const valid = isPositiveInteger(bc) &&
+                  bc >= state.settings.minimum;
+
+    $("customBuyButton").disabled = !valid;
+
+    if (!valid) {
+        $("customPrice").innerHTML = `
+            <div class="red small">
+                Введите целое количество от
+                ${fmt(state.settings.minimum)}
+                до ${fmt(CONFIG.MAX_CUSTOM_BC)} BC.
+            </div>`;
+
+        return;
+    }
+
+    const price = calculatePrice(bc);
+
+    $("customPrice").innerHTML = `
+        <div class="grid-2">
+            <div>
+                <div class="small muted mb12">Telegram Stars</div>
+                <strong class="row">
+                    ${icon("star", "currency-star")}
+                    ${fmt(price.stars)}
+                </strong>
+            </div>
+            <div class="right">
+                <div class="small muted mb12">Стоимость в гривнах</div>
+                <strong>${money(price.uah)}</strong>
+            </div>
+        </div>`;
+}
+
+/* ==============================================================
+   РЕНДЕРИНГ ОСНОВНЫХ СТРАНИЦ
+============================================================== */
+
+function renderHome() {
+    const packs = availablePackages();
+
+    const previewPacks = packs.filter(pack =>
+        [1000, 5000, 10000, 25000].includes(pack.bc)
+    );
+
+    const selected = previewPacks.length > 0
+        ? previewPacks.slice(0, 4)
+        : packs.slice(0, 4);
+
+    return `
+        ${pageHeading(
+            "Магазин BC",
+            `Добро пожаловать, ${state.user.nickname || state.user.firstName || "игрок"}!`
+        )}
+
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    ${icon("wallet", "sm")}
+                    Ваш баланс
+                </div>
+
+                <div class="hero-balance">
+                    ${state.connected ? fmt(state.user.balance) : "—"}
+                    <span>BC</span>
+                </div>
+
+                <p class="hero-description">
+                    ${state.connected
+                        ? "Пополняйте баланс и открывайте новые возможности."
+                        : "Баланс появится после подключения игрового сервера."}
+                </p>
+
+                <button class="btn btn-primary" data-nav="shop">
+                    ${icon("plus", "sm")}
+                    Пополнить BC
+                </button>
+            </div>
+
+            <div class="hero-art">
+                <div class="orbit"></div>
+                <div class="orbit second"></div>
+                ${gem("cluster", "hero-crystal")}
+            </div>
+        </section>
+
+        ${ratePanel()}
+
+        ${sectionHeading("Пакеты BC", `
+            <button class="text-button" data-nav="shop">
+                Все пакеты ${icon("arrow", "sm")}
+            </button>
+        `)}
+
+        ${selected.length ? `
+            <div class="packages">
+                ${selected.map(renderPackage).join("")}
+            </div>
+        ` : emptyState(
+            "shop",
+            "Нет доступных пакетов",
+            "Пакеты временно недоступны."
+        )}
+
+        <div class="panel mt16">
+            <div class="row">
+                <div class="icon-box">${icon("shield")}</div>
+                <div class="grow">
+                    <h3>Безопасное начисление</h3>
+                    <div class="muted small mt8">
+                        BC начисляются только после серверного
+                        подтверждения платежа.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        ${sectionHeading("Быстрый доступ")}
+
+        <div class="grid-2">
+            <button class="panel row" data-nav="history"
+                    style="text-align:left">
+                <div class="icon-box">${icon("history")}</div>
+                <div class="grow">
+                    <strong>История</strong>
+                    <div class="tiny muted">Ваши покупки</div>
+                </div>
+            </button>
+
+            <button class="panel row" data-nav="top"
+                    style="text-align:left">
+                <div class="icon-box">${icon("top")}</div>
+                <div class="grow">
+                    <strong>Рейтинг</strong>
+                    <div class="tiny muted">Топ игроков</div>
+                </div>
+            </button>
+        </div>
+
+        ${state.settings.support.enabled ? `
+            <button class="text-button mt20" data-nav="support">
+                ${icon("support", "sm")}
+                Нужна помощь с покупкой?
+                ${icon("chevron", "sm")}
+            </button>
+        ` : ""}
+    `;
+}
+
+function renderShop() {
+    const packs = availablePackages();
+
+    return `
+        ${pageHeading(
+            "Купить BC",
+            "Выберите подходящий пакет игровой валюты."
+        )}
+
+        ${ratePanel()}
+
+        <div class="mt16">
+            ${notice(
+                `Минимальная покупка — ${fmt(state.settings.minimum)} BC.`
+            )}
+        </div>
+
+        ${sectionHeading("Доступные пакеты", `
+            <span class="muted small">${packs.length} пакетов</span>
+        `)}
+
+        <div class="packages">
+            ${packs.map(renderPackage).join("")}
+
+            ${state.settings.customEnabled ? `
+                <button class="custom-card" data-action="focus-custom">
+                    <div class="custom-icon">${icon("plus", "lg")}</div>
+                    <strong>Своя сумма</strong>
+                    <span class="muted small">
+                        от ${fmt(state.settings.minimum)} BC
+                    </span>
+                </button>
+            ` : ""}
+        </div>
+
+        ${!packs.length && !state.settings.customEnabled
+            ? emptyState(
+                "shop",
+                "Продажи приостановлены",
+                "Сейчас нет доступных товаров."
+            )
+            : ""}
+
+        ${state.settings.customEnabled ? `
+            <div class="mt20">${customPurchasePanel()}</div>
+        ` : ""}
+
+        <div class="mt16">
+            ${notice(
+                isTelegram
+                    ? "В Telegram игровая валюта оплачивается через Telegram Stars. Цена в гривнах показана для справки."
+                    : "Окончательная стоимость и доступные способы оплаты подтверждаются сервером магазина."
+            )}
+        </div>
+
+        ${!state.connected ? `
+            <div class="mt12">
+                ${notice(
+                    "Платежи пока не подключены. Вы можете посмотреть стоимость и интерфейс оформления заказа.",
+                    "error"
+                )}
+            </div>
+        ` : ""}
+    `;
+}
+
+function renderProfile() {
+    const u = state.user;
+
+    return `
+        ${pageHeading("Профиль", "Ваш аккаунт Velsafar Online")}
+
+        <div class="panel profile-card">
+            <div class="avatar large">${avatarContent()}</div>
+
+            <h2>${esc(displayName())}</h2>
+
+            <p class="purple mt8 break">
+                ${esc(usernameText())}
+            </p>
+
+            <button class="profile-id"
+                    data-action="copy-id"
+                    ${u.id ? "" : "disabled"}>
+                ID: ${esc(u.id || "Не подключён")}
+                ${icon("copy", "sm")}
+            </button>
+
+            ${!isTelegram ? `
+                <p class="tiny muted mt12">
+                    Откройте приложение через Telegram,
+                    чтобы загрузить данные аккаунта.
+                </p>
+            ` : ""}
+        </div>
+
+        ${sectionHeading("Игровой аккаунт")}
+
+        <form class="panel stack" id="nicknameForm">
+            <div class="field">
+                <label for="nickname">Игровой ник Velsafar Online</label>
+
+                <input type="text" id="nickname"
+                       maxlength="24" minlength="3"
+                       value="${esc(u.nickname)}"
+                       placeholder="Например, VelsafarPlayer"
+                       autocomplete="off"
+                       ${u.nickname && !state.settings.nickChangeEnabled
+                           ? "disabled"
+                           : ""}>
+            </div>
+
+            ${!u.nickname || state.settings.nickChangeEnabled ? `
+                <button type="submit" class="btn btn-secondary full">
+                    ${icon("edit", "sm")}
+                    ${u.nickname ? "Изменить ник" : "Сохранить ник"}
+                </button>
+            ` : `
+                ${notice("Изменение игрового ника запрещено настройками магазина.")}
+            `}
+
+            ${!state.connected ? `
+                <p class="small muted">
+                    Ник сохраняется только на этом устройстве.
+                    Настоящая привязка к игровому аккаунту
+                    требует подключения сервера.
+                </p>
+            ` : ""}
+        </form>
+
+        ${sectionHeading("Статистика")}
+
+        <div class="grid-2">
+            ${statCard(
+                "wallet",
+                state.connected ? `${fmt(u.balance)} BC` : "—",
+                "Текущий баланс"
+            )}
+
+            ${statCard(
+                "gem",
+                state.connected ? `${fmt(u.totalBC)} BC` : "—",
+                "Всего куплено"
+            )}
+
+            ${statCard(
+                "star",
+                state.connected ? fmt(u.totalStars) : "—",
+                "Потрачено Stars"
+            )}
+
+            ${statCard(
+                "card",
+                state.connected ? money(u.totalUah) : "—",
+                "Потрачено гривен"
+            )}
+        </div>
+
+        <button class="btn btn-secondary full mt16" data-nav="history">
+            ${icon("history")}
+            История покупок
+        </button>
+
+        ${hasAPI ? `
+            <button class="btn btn-ghost full mt12"
+                    data-action="refresh">
+                ${icon("refresh")}
+                Обновить данные
+            </button>
+        ` : ""}
+
+        ${isAdmin() ? `
+            <button class="btn btn-ghost full mt12" data-nav="admin">
+                ${icon("settings")}
+                ${state.localAdmin
+                    ? "Редактор предпросмотра"
+                    : "Административная панель"}
+            </button>
+        ` : ""}
+    `;
+}
+
+function renderHistoryItem(order, admin = false) {
+    return `
+        <button class="history-item"
+                data-action="${admin ? "admin-order-details" : "order-details"}"
+                data-id="${esc(order.id)}">
+            <div class="icon-box">
+                ${icon(order.method === "stars"
+                    ? "star"
+                    : order.method === "manual" ? "plus" : "card")}
+            </div>
+
+            <div class="grow">
+                <h3>${fmt(order.bc)} BC</h3>
+
+                <div class="muted tiny break">
+                    ${esc(paymentLabel(order.method))}
+                </div>
+
+                <div class="muted tiny mt8">
+                    ${esc(dateTime(order.createdAt))}
+                </div>
+            </div>
+
+            <div class="right">
+                <strong>${esc(orderAmount(order))}</strong>
+                <div>${statusBadge(order.status)}</div>
+            </div>
+        </button>
+    `;
+}
+
+function renderHistory() {
+    const filters = [
+        ["all", "Все"],
+        ["paid", "Успешные"],
+        ["pending", "Ожидают"],
+        ["review", "На проверке"],
+        ["rejected", "Отклонены"],
+        ["cancelled", "Отменены"]
+    ];
+
+    const orders = state.orders
+        .filter(order =>
+            state.filter === "all" || order.status === state.filter
+        )
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    return `
+        ${pageHeading(
+            "История покупок",
+            "Все операции вашего аккаунта."
+        )}
+
+        <div class="filters">
+            ${filters.map(([key, label]) => `
+                <button class="chip ${state.filter === key ? "active" : ""}"
+                        data-action="history-filter"
+                        data-filter="${key}">
+                    ${label}
+                </button>
+            `).join("")}
+        </div>
+
+        ${orders.length ? `
+            <div class="stack">
+                ${orders.map(order => renderHistoryItem(order)).join("")}
+            </div>
+        ` : emptyState(
+            "history",
+            state.connected ? "Покупок пока нет" : "История недоступна",
+            state.connected
+                ? "Здесь появятся ваши заказы и статусы платежей."
+                : "История реальных покупок загружается с сервера магазина.",
+            `<button class="btn btn-primary" data-nav="shop">
+                ${icon("shop", "sm")}
+                Перейти в магазин
+            </button>`
+        )}
+
+        ${hasAPI ? `
+            <button class="btn btn-ghost full mt16" data-action="refresh">
+                ${icon("refresh")}
+                Обновить историю
+            </button>
+        ` : ""}
+    `;
+}
+
+function rankingList() {
+    const players = [...state.ranking].sort(
+        (a, b) => Number(b.totalBC) - Number(a.totalBC)
+    );
+
+    if (!players.length) {
+        return emptyState(
+            "top",
+            "Рейтинг пока пуст",
+            state.connected
+                ? "Первые места появятся после подтверждённых покупок."
+                : "Рейтинг будет загружаться из базы данных после подключения сервера."
+        );
+    }
+
+    return `<div class="stack">
+        ${players.map((player, index) => `
+            <article class="rank-card rank-${index + 1}">
+                <div class="rank-number">${index + 1}</div>
+
+                <div class="grow">
+                    <div class="rank-name">
+                        ${esc(player.nickname || "Игрок")}
+                    </div>
+
+                    <div class="small muted break mt8">
+                        ${player.username
+                            ? "@" + esc(player.username)
+                            : "Username не указан"}
+                    </div>
+                </div>
+
+                <div class="right">
+                    <div class="bold purple">
+                        ${fmt(player.totalBC)} BC
+                    </div>
+                    <div class="tiny muted mt8">
+                        ${fmt(player.totalStars)} XTR
+                    </div>
+                    <div class="tiny muted">
+                        ${money(player.totalUah)}
+                    </div>
+                </div>
+            </article>
+        `).join("")}
+    </div>`;
+}
+
+function renderTop() {
+    return `
+        ${pageHeading("Топ донатеров", "Рейтинг игроков Velsafar Online")}
+
+        <div class="top-hero">
+            <div class="trophy">${icon("top")}</div>
+            <h2>Зал славы</h2>
+            <p class="small muted mt8">
+                Лучшие участники по количеству купленных BC
+            </p>
+        </div>
+
+        ${sectionHeading("Рейтинг игроков", `
+            <button class="text-button" data-action="refresh">
+                ${icon("refresh", "sm")}
+                Обновить
+            </button>
+        `)}
+
+        ${rankingList()}
+
+        <div class="mt16">
+            ${notice(
+                "В рейтинг входят только подтверждённые покупки. Ручные начисления и отменённые заказы не учитываются."
+            )}
+        </div>
+    `;
+}
+
+function renderSupport() {
+    const support = state.settings.support;
+
+    if (!support.enabled) {
+        return emptyState(
+            "support",
+            "Поддержка отключена",
+            "Раздел поддержки временно недоступен."
+        );
+    }
+
+    return `
+        ${pageHeading("Поддержка", "Команда Velsafar Online")}
+
+        <div class="panel support-card">
+            <div class="support-icon">${icon("support")}</div>
+
+            <h2>Поддержка Velsafar Online</h2>
+
+            <p>
+                Возникли вопросы или проблемы с покупкой BC?
+                Напишите нашей команде поддержки.
+            </p>
+
+            <span class="support-user">
+                @${esc(support.username)}
+            </span>
+
+            <button class="btn btn-primary full"
+                    data-action="open-support">
+                ${icon("send")}
+                Написать в поддержку
+            </button>
+
+            <button class="btn btn-ghost full mt12"
+                    data-action="copy-support">
+                ${icon("copy", "sm")}
+                Скопировать Username
+            </button>
+        </div>
+
+        ${sectionHeading("Частые вопросы")}
+
+        <div class="panel">
+            <details class="faq">
+                <summary>Как купить BC?</summary>
+                <p>
+                    Откройте раздел «Купить BC», выберите пакет
+                    или введите своё количество валюты.
+                    Проверьте игровой ник и подтвердите покупку.
+                </p>
+            </details>
+
+            <details class="faq">
+                <summary>Когда начисляются BC?</summary>
+                <p>
+                    После подтверждения оплаты сервером магазина
+                    и успешного начисления на игровой аккаунт.
+                    Само закрытие окна оплаты не подтверждает платёж.
+                </p>
+            </details>
+
+            <details class="faq">
+                <summary>Оплата прошла, но BC не пришли</summary>
+                <p>
+                    Обновите историю покупок и проверьте статус заказа.
+                    Если проблема сохранилась, сообщите поддержке ID заказа
+                    и игровой ник. Не отправляйте пароли, коды или
+                    данные банковской карты.
+                </p>
+            </details>
+
+            <details class="faq">
+                <summary>Как изменить игровой ник?</summary>
+                <p>
+                    Откройте профиль и измените ник в разделе
+                    «Игровой аккаунт». Изменение возможно, если
+                    администратор разрешил его в настройках.
+                </p>
+            </details>
+
+            <details class="faq">
+                <summary>Какой минимальный размер покупки?</summary>
+                <p>
+                    Сейчас минимальная покупка составляет
+                    ${fmt(state.settings.minimum)} BC.
+                </p>
+            </details>
+
+            <details class="faq">
+                <summary>Почему стоимость Stars округляется?</summary>
+                <p>
+                    Telegram принимает только целое количество Stars.
+                    При произвольной сумме BC дробная стоимость
+                    округляется вверх.
+                </p>
+            </details>
+        </div>
+
+        ${!state.connected ? `
+            <div class="mt16">
+                ${notice(
+                    "Username поддержки сейчас берётся из локальных настроек. Перед публикацией убедитесь, что он принадлежит вашей команде."
+                )}
+            </div>
+        ` : ""}
+    `;
+}
+
+/* ==============================================================
+   НАВИГАЦИЯ
+============================================================== */
+
+function updateHeader() {
+    $("headerBalance").innerHTML = `
+        ${icon("gem", "sm")}
+        <span>${state.connected ? fmt(state.user.balance) : "—"} BC</span>
+    `;
+
+    $("headerAvatar").innerHTML = avatarContent();
+
+    let label;
+
+    if (state.connected) {
+        label = "Сервер подключён";
+    } else if (hasAPI) {
+        label = "Нет соединения с сервером";
+    } else {
+        label = "Предпросмотр · Платежи не подключены";
+    }
+
+    $("connectionStatus").innerHTML = `
+        <span class="dot ${state.connected ? "online" : "offline"}"></span>
+        <span>${esc(label)}</span>
+    `;
+
+    $("footerMode").textContent = state.connected
+        ? "Данные синхронизированы с сервером"
+        : hasAPI
+            ? "Проверьте подключение к серверу"
+            : "Автономный режим интерфейса";
+}
+
+function renderNav() {
+    const items = [
+        ["home", "Главная", "home"],
+        ["shop", "Купить", "shop"],
+        ["top", "Топ", "top"],
+        ["history", "История", "history"],
+        ["profile", "Профиль", "user"]
+    ];
+
+    if (state.settings.support.enabled) {
+        items.push(["support", "Помощь", "support"]);
+    }
+
+    if (isAdmin()) {
+        items.push(["admin", "Админ", "settings"]);
+    }
+
+    $("bottomNav").innerHTML = items.map(([key, label, name]) => `
+        <button class="nav-item ${state.page === key ? "active" : ""}"
+                data-nav="${key}"
+                ${state.page === key ? 'aria-current="page"' : ""}
+                aria-label="${label}">
+            ${icon(name)}
+            <span>${label}</span>
+        </button>
+    `).join("");
+}
+
+function render() {
+    if (state.page === "admin" && !isAdmin()) {
+        state.page = "home";
+    }
+
+    if (state.page === "support" && !state.settings.support.enabled) {
+        state.page = "home";
+    }
+
+    updateHeader();
+    renderNav();
+
+    const pages = {
+        home: renderHome,
+        shop: renderShop,
+        profile: renderProfile,
+        history: renderHistory,
+        top: renderTop,
+        support: renderSupport,
+        admin: renderAdmin
+    };
+
+    const factory = pages[state.page] || renderHome;
+
+    $("main").innerHTML = `<div class="page">${factory()}</div>`;
+
+    if (state.page === "shop") updateCustomPrice();
+
+    if (state.page === "admin") renderAdminBody();
+
+    updateTelegramBackButton();
+}
+
+function navigate(page, scroll = true) {
+    if (page === "admin" && !isAdmin()) {
+        toast("Нет доступа к административной панели", "error");
+        return;
+    }
+
+    if (page === "support" && !state.settings.support.enabled) {
+        toast("Поддержка временно отключена");
+        return;
+    }
+
+    if (!["home", "shop", "top", "history", "profile", "support", "admin"]
+        .includes(page)) {
+        return;
+    }
+
+    if (!$("modalBackdrop").hidden) closeModal();
+
+    state.page = page;
+
+    notifyHaptic("light");
+    render();
+
+    if (scroll) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    if (page === "admin" && state.connected) {
+        loadAdminData();
+    }
+}
+
+/* ==============================================================
+   МОДАЛЬНЫЕ ОКНА
+============================================================== */
+
+function openModal(title, content) {
+    if ($("modalBackdrop").hidden) {
+        state.previousFocus = document.activeElement;
+    }
+
+    $("modalTitle").textContent = title;
+    $("modalBody").innerHTML = content;
+    $("modalBackdrop").hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    $("modal").scrollTop = 0;
+    $("modal").querySelector("button")?.focus({ preventScroll: true });
+
+    updateTelegramBackButton();
+}
+
+function closeModal() {
+    $("modalBackdrop").hidden = true;
+    $("modalBody").innerHTML = "";
+
+    document.body.style.overflow = "";
+
+    if (state.previousFocus?.isConnected) {
+        state.previousFocus.focus({ preventScroll: true });
+    }
+
+    state.previousFocus = null;
+
+    updateTelegramBackButton();
+}
+
+function paymentUnavailable(method = "stars") {
+    const isCard = method === "card";
+
+    let text;
+
+    if (isCard && isTelegram) {
+        text = "Для цифровой игровой валюты внутри Telegram используется Telegram Stars. Банковская оплата в этом Mini App недоступна.";
+    } else if (!hasAPI) {
+        text = "Платежи пока не подключены. Для создания настоящего заказа необходимо подключить защищённый сервер магазина и Telegram-бота.";
+    } else if (!state.connected) {
+        text = "Сервер магазина сейчас недоступен. Платёж не создан. Попробуйте позже.";
+    } else {
+        text = "Этот способ оплаты сейчас недоступен.";
+    }
+
+    openModal("Оплата недоступна", `
+        <div class="empty" style="background:transparent;border:0;padding:15px 8px">
+            <div class="empty-icon">${icon("lock", "xl")}</div>
+            <h3>${isCard ? "Банковская карта" : "Telegram Stars"}</h3>
+            <p>${esc(text)}</p>
+        </div>
+
+        ${notice("Деньги не списаны. Заказ и начисление BC не создавались.")}
+
+        <button class="btn btn-primary full mt16"
+                data-action="back-purchase">
+            Вернуться к покупке
+        </button>
+
+        ${state.settings.support.enabled ? `
+            <button class="btn btn-ghost full mt12" data-nav="support">
+                ${icon("support", "sm")}
+                Поддержка
+            </button>
+        ` : ""}
+    `);
+}
+
+function openPurchase(bc, pack = null) {
+    if (!isPositiveInteger(bc) || bc < state.settings.minimum) {
+        toast(
+            `Минимальная покупка — ${fmt(state.settings.minimum)} BC`,
+            "error"
+        );
+        return;
+    }
+
+    if (pack && (!pack.enabled || pack.bc !== bc)) {
+        toast("Пакет недоступен", "error");
+        return;
+    }
+
+    if (!pack && !state.settings.customEnabled) {
+        toast("Произвольная сумма отключена", "error");
+        return;
+    }
+
+    const price = calculatePrice(bc, pack);
+
+    state.selectedPurchase = {
+        bc,
+        packageId: pack?.id || null,
+        stars: price.stars,
+        uah: price.uah
+    };
+
+    renderPurchaseModal();
+}
+
+function renderPurchaseModal() {
+    const purchase = state.selectedPurchase;
+
+    if (!purchase) return;
+
+    openModal("Оформление покупки", `
+        <div class="payment-summary">
+            <div class="between">
+                <div>
+                    <div class="small muted">Вы получите</div>
+                    <div class="amount mt8">
+                        ${fmt(purchase.bc)} <span>BC</span>
+                    </div>
+                </div>
+                <div style="width:83px;height:75px">
+                    ${gem("cluster")}
+                </div>
+            </div>
+        </div>
+
+        ${infoRow(
+            "Игровой ник",
+            state.user.nickname || "Не указан"
+        )}
+
+        ${infoRow(
+            "Telegram ID",
+            state.user.id || "Не подключён"
+        )}
+
+        ${!state.user.nickname ? `
+            <div class="mt12">
+                ${notice("Для реальной покупки необходимо указать игровой ник в профиле.")}
+            </div>
+
+            <button class="btn btn-secondary full mt12" data-nav="profile">
+                ${icon("user", "sm")}
+                Указать игровой ник
+            </button>
+        ` : ""}
+
+        <div class="divider"></div>
+
+        <h3 class="mb12">Способ оплаты</h3>
+
+        <div class="stack">
+            <button class="payment-method" data-action="confirm-stars">
+                <div class="icon-box">
+                    ${icon("star", "currency-star")}
+                </div>
+
+                <div class="grow">
+                    <strong>Telegram Stars</strong>
+                    <div class="muted small mt8">
+                        ${state.connected
+                            ? "Оплата через Telegram"
+                            : "Пока не подключено"}
+                    </div>
+                </div>
+
+                <span class="price">${fmt(purchase.stars)} XTR</span>
+                ${icon("chevron", "sm")}
+            </button>
+
+            ${!isTelegram ? `
+                <button class="payment-method"
+                        data-action="confirm-card">
+                    <div class="icon-box">${icon("card")}</div>
+
+                    <div class="grow">
+                        <strong>Банковская карта</strong>
+                        <div class="muted small mt8">
+                            ${canUseCard()
+                                ? "Ручная проверка перевода"
+                                : "Не подключено"}
+                        </div>
+                    </div>
+
+                    <span class="price">${money(purchase.uah)}</span>
+                    ${icon("chevron", "sm")}
+                </button>
+            ` : `
+                <div class="small muted">
+                    Справочная стоимость: ${money(purchase.uah)}.
+                    Внутри Telegram доступна оплата в Stars.
+                </div>
+            `}
+        </div>
+
+        <div class="mt16">
+            ${notice("Начисление BC происходит только после подтверждения платежа сервером.")}
+        </div>
+
+        <button class="btn btn-ghost full mt12" data-action="close-modal">
+            Отмена
+        </button>
+    `);
+}
+
+/* ==============================================================
+   TELEGRAM STARS
+
+   Не создаёт фиктивных счетов и не начисляет BC по событию браузера.
+============================================================== */
+
+function confirmStars() {
+    const p = state.selectedPurchase;
+
+    if (!p) return;
+
+    if (!state.connected || !hasAPI) {
+        paymentUnavailable("stars");
+        return;
+    }
+
+    if (!isTelegram || !tg?.openInvoice) {
+        openModal("Откройте Telegram", `
+            ${notice("Для оплаты Stars откройте магазин как Telegram Mini App.")}
+            <button class="btn btn-primary full mt16"
+                    data-action="back-purchase">
+                Назад
+            </button>
+        `);
+
+        return;
+    }
+
+    if (!state.user.nickname) {
+        toast("Сначала укажите игровой ник", "error");
+        return;
+    }
+
+    openModal("Подтверждение покупки", `
+        <div class="payment-summary">
+            <div class="small muted">Количество валюты</div>
+            <div class="amount mt8">
+                ${fmt(p.bc)} <span>BC</span>
+            </div>
+        </div>
+
+        ${infoRow("Игровой ник", state.user.nickname)}
+        ${infoRow("Способ оплаты", "Telegram Stars")}
+        ${infoRow("К оплате", `${fmt(p.stars)} XTR`)}
+
+        <div class="mt16">
+            ${notice(
+                "После подтверждения откроется официальный счёт Telegram. Проверьте сумму перед оплатой."
+            )}
+        </div>
+
+        <button class="btn btn-primary full mt16"
+                data-action="pay-stars"
+                id="payStarsButton">
+            ${icon("star", "currency-star")}
+            Купить за ${fmt(p.stars)} Stars
+        </button>
+
+        <button class="btn btn-ghost full mt12"
+                data-action="back-purchase">
+            Назад
+        </button>
+    `);
+}
+
+function purchasePayload(purchase) {
+    return {
+        packageId: purchase.packageId,
+        bc: purchase.bc,
+
+        /*
+           Эти значения служат только для обнаружения изменения
+           цены между отображением и созданием заказа.
+           Сервер обязан самостоятельно проверить стоимость.
+        */
+        expectedStars: purchase.stars,
+        expectedUah: purchase.uah,
+
+        nickname: state.user.nickname
+    };
+}
+
+async function payStars() {
+    if (state.busy) return;
+
+    const p = state.selectedPurchase;
+
+    if (!p || !state.connected || !isTelegram || !tg?.openInvoice) {
+        paymentUnavailable("stars");
+        return;
+    }
+
+    if (!state.user.nickname) {
+        toast("Не указан игровой ник", "error");
+        return;
+    }
+
+    state.busy = true;
+
+    const button = $("payStarsButton");
+
+    if (button) {
+        button.disabled = true;
+        button.innerHTML = `<span class="spinner"></span> Создание счёта...`;
+    }
+
+    try {
+        const result = await api("/payments/stars", {
+            method: "POST",
+            body: purchasePayload(p)
+        });
+
+        if (!result.orderId || !result.invoiceUrl) {
+            throw new Error("Сервер не вернул платёжный счёт.");
+        }
+
+        if (Number(result.bc) !== p.bc ||
+            Number(result.stars) !== p.stars) {
+
+            await refreshData({ silent: true, redraw: false });
+
+            throw new Error(
+                "Стоимость изменилась. Выберите пакет заново."
+            );
+        }
+
+        const url = new URL(result.invoiceUrl);
+
+        if (url.protocol !== "https:" || url.hostname !== "t.me") {
+            throw new Error("Получена некорректная ссылка счёта.");
+        }
+
+        closeModal();
+
+        tg.openInvoice(url.href, async status => {
+            /*
+               status === "paid" не является достаточным основанием
+               для начисления BC. Проверяем подтверждение backend.
+            */
+
+            if (status === "paid" || status === "pending") {
+                await waitForPayment(result.orderId);
+            } else if (status === "cancelled") {
+                toast("Окно оплаты закрыто.");
+                await refreshData({ silent: true });
+            } else {
+                toast("Не удалось завершить оплату.", "error");
+                await refreshData({ silent: true });
+            }
+        });
+    } catch (error) {
+        toast(error.message, "error");
+
+        if (button?.isConnected) {
+            button.disabled = false;
+            button.innerHTML = `
+                ${icon("star", "currency-star")}
+                Купить за ${fmt(p.stars)} Stars
+            `;
+        }
+    } finally {
+        state.busy = false;
+    }
+}
+
+async function waitForPayment(orderId) {
+    if (!state.connected || state.checkingPayment) return;
+
+    state.checkingPayment = true;
+
+    openModal("Проверка платежа", `
+        <div class="loading-panel">
+            <span class="spinner"></span>
+            Ожидаем подтверждение сервера...
+        </div>
+
+        ${notice(
+            "Не оплачивайте заказ повторно. Проверить результат можно в истории покупок."
+        )}
+
+        <button class="btn btn-ghost full mt16" data-nav="history">
+            Перейти в историю
+        </button>
+    `);
+
+    try {
+        let confirmed = null;
+
+        for (let attempt = 0; attempt < 8; attempt++) {
+            const result = await api(
+                `/orders/${encodeURIComponent(orderId)}`
+            );
+
+            const order = result.order || result;
+
+            if (String(order.id) !== String(orderId)) {
+                throw new Error("Сервер вернул другой заказ.");
+            }
+
+            if (order.status === "paid") {
+                confirmed = order;
+                break;
+            }
+
+            if (["rejected", "cancelled"].includes(order.status)) {
+                throw new Error(
+                    `Платёж: ${STATUS_LABELS[order.status]}`
+                );
+            }
+
+            await new Promise(resolve => setTimeout(resolve, 1800));
+        }
+
+        await refreshData({ silent: true });
+
+        if (confirmed) {
+            showPaymentSuccess(confirmed);
+        } else {
+            openModal("Платёж обрабатывается", `
+                ${notice(
+                    "Подтверждение ещё не получено. Проверьте статус заказа немного позже."
+                )}
+
+                <button class="btn btn-primary full mt16" data-nav="history">
+                    История покупок
+                </button>
+            `);
+        }
+    } catch (error) {
+        closeModal();
+        toast(error.message, "error");
+    } finally {
+        state.checkingPayment = false;
+    }
+}
+
+function showPaymentSuccess(order) {
+    /*
+       Функция вызывается только после ответа сервера
+       с подтверждённым статусом paid.
+    */
+
+    notifyHaptic("success");
+
+    openModal("Покупка подтверждена", `
+        <div class="success-animation">
+            <div class="success-circle">${icon("check")}</div>
+
+            <h2>Оплата прошла успешно!</h2>
+
+            <div class="purple mt16"
+                 style="font-size:31px;font-weight:850">
+                ${fmt(order.bc)} BC
+            </div>
+
+            <p class="muted small mt12">
+                Заказ №${esc(order.id)} подтверждён сервером.
+            </p>
+        </div>
+
+        <button class="btn btn-primary full mt16" data-nav="profile">
+            Открыть профиль
+        </button>
+
+        <button class="btn btn-ghost full mt12" data-nav="history">
+            История покупок
+        </button>
+    `);
+}
+
+/* ==============================================================
+   БАНКОВСКИЙ ИНТЕРФЕЙС
+
+   Только для самостоятельного внешнего веб-магазина,
+   не для продажи цифровых товаров внутри Telegram.
+   Без backend реквизиты для совершения оплаты не выдаются.
+============================================================== */
+
+function confirmCard() {
+    const p = state.selectedPurchase;
+
+    if (!p) return;
+
+    if (!canUseCard()) {
+        paymentUnavailable("card");
+        return;
+    }
+
+    if (!state.user.nickname) {
+        toast("Укажите игровой ник в профиле", "error");
+        return;
+    }
+
+    openModal("Банковский перевод", `
+        ${infoRow("Количество BC", `${fmt(p.bc)} BC`)}
+        ${infoRow("Игровой ник", state.user.nickname)}
+        ${infoRow("К оплате", money(p.uah))}
+
+        <div class="mt16">
+            ${notice(
+                "После создания заказа сервер выдаст реквизиты. Перевод будет проверен администратором вручную."
+            )}
+        </div>
+
+        <button class="btn btn-primary full mt16"
+                data-action="create-card-order">
+            ${icon("card")}
+            Создать заказ
+        </button>
+
+        <button class="btn btn-ghost full mt12"
+                data-action="back-purchase">
+            Назад
+        </button>
+    `);
+}
+
+async function createCardOrder() {
+    if (!canUseCard() || state.busy || !state.selectedPurchase) {
+        if (!canUseCard()) paymentUnavailable("card");
+        return;
+    }
+
+    state.busy = true;
+
+    try {
+        const data = await api("/payments/card", {
+            method: "POST",
+            body: purchasePayload(state.selectedPurchase)
+        });
+
+        if (!data.orderId || !data.bank?.card ||
+            Number(data.bc) !== state.selectedPurchase.bc ||
+            Number(data.uah) !== state.selectedPurchase.uah) {
+
+            throw new Error(
+                "Реквизиты или сумма заказа не прошли проверку."
+            );
+        }
+
+        showCardOrder(data);
+    } catch (error) {
+        toast(error.message, "error");
+    } finally {
+        state.busy = false;
+    }
+}
+
+function showCardOrder(order) {
+    if (!canUseCard()) return;
+
+    const bank = order.bank;
+    const digits = String(bank.card).replace(/\D/g, "");
+
+    if (!/^\d{13,19}$/.test(digits)) {
+        toast("Сервер вернул некорректные реквизиты", "error");
+        return;
+    }
+
+    openModal("Реквизиты заказа", `
+        <div class="bank-preview">
+            <div class="between">
+                <strong>${esc(bank.bankName || "Банк")}</strong>
+                ${icon("card")}
+            </div>
+
+            <div class="bank-number">
+                ${esc(digits.replace(/(.{4})/g, "$1 ").trim())}
+            </div>
+
+            <div class="small">${esc(bank.recipient)}</div>
+        </div>
+
+        <button class="btn btn-secondary full mt12"
+                data-action="copy-order-card"
+                data-value="${esc(digits)}">
+            ${icon("copy", "sm")}
+            Скопировать номер карты
+        </button>
+
+        <div class="mt12">
+            ${infoRow("ID заказа", "#" + order.orderId)}
+            ${infoRow("Количество BC", `${fmt(order.bc)} BC`)}
+            ${infoRow("Сумма к оплате", money(order.uah))}
+            ${bank.comment
+                ? infoRow("Комментарий", bank.comment)
+                : ""}
+        </div>
+
+        <div class="mt12">
+            ${notice(
+                "Нажмите «Я оплатил» только после перевода. Эта кнопка не подтверждает поступление денег и не начисляет BC."
+            )}
+        </div>
+
+        <button class="btn btn-primary full mt16"
+                data-action="submit-card-payment"
+                data-id="${esc(order.orderId)}">
+            Я оплатил
+        </button>
+    `);
+}
+
+async function submitCardPayment(orderId) {
+    if (!canUseCard() || state.busy) return;
+
+    state.busy = true;
+
+    try {
+        const data = await api(
+            `/payments/card/${encodeURIComponent(orderId)}/submitted`,
+            { method: "POST", body: {} }
+        );
+
+        if (data.status !== "review") {
+            throw new Error("Сервер не подтвердил отправку заявки.");
+        }
+
+        await refreshData({ silent: true });
+
+        openModal("Заявка отправлена", `
+            ${notice(
+                "Заказ ожидает проверки администратора. BC будут начислены только после подтверждения поступления перевода.",
+                "success"
+            )}
+
+            <button class="btn btn-primary full mt16" data-nav="history">
+                Проверить статус
+            </button>
+        `);
+    } catch (error) {
+        toast(error.message, "error");
+    } finally {
+        state.busy = false;
+    }
+}
+
+/* ==============================================================
+   ИСТОРИЯ И ПРОФИЛЬ
+============================================================== */
+
+function showOrderDetails(orderId, admin = false) {
+    if (admin && !isAdmin()) return;
+
+    const list = admin ? state.admin.orders : state.orders;
+
+    const order = list.find(
+        item => String(item.id) === String(orderId)
+    );
+
+    if (!order) {
+        toast("Заказ не найден", "error");
+        return;
+    }
+
+    openModal("Детали операции", `
+        <div class="payment-summary">
+            <div class="small muted">Заказ №${esc(order.id)}</div>
+            <div class="amount mt8">
+                ${fmt(order.bc)} <span>BC</span>
+            </div>
+            ${statusBadge(order.status)}
+        </div>
+
+        ${infoRow("Дата и время", dateTime(order.createdAt))}
+        ${infoRow("Способ оплаты", paymentLabel(order.method))}
+        ${infoRow("Сумма", orderAmount(order))}
+        ${infoRow("Игровой ник", order.nickname || "—")}
+        ${infoRow("ID транзакции", order.transactionId || "—")}
+
+        ${admin ? `
+            ${infoRow("Telegram ID", order.userId || "—")}
+            ${infoRow("Username",
+                order.username ? "@" + order.username : "—")}
+        ` : ""}
+
+        ${order.reason ? infoRow("Причина", order.reason) : ""}
+
+        <button class="btn btn-secondary full mt16"
+                data-action="copy-value"
+                data-value="${esc(order.id)}">
+            ${icon("copy", "sm")}
+            Скопировать ID заказа
+        </button>
+
+        ${admin &&
+          order.method === "card" &&
+          order.status === "review" ? `
+            <div class="grid-2 mt12">
+                <button class="btn btn-success"
+                        data-action="review-approve"
+                        data-id="${esc(order.id)}">
+                    Подтвердить
+                </button>
+
+                <button class="btn btn-danger"
+                        data-action="review-reject"
+                        data-id="${esc(order.id)}">
+                    Отклонить
+                </button>
+            </div>
+        ` : ""}
+    `);
+}
+
+async function saveNickname() {
+    const input = $("nickname");
+
+    if (!input || input.disabled) return;
+
+    const nickname = input.value.trim();
+
+    if (!validNickname(nickname)) {
+        toast(
+            "Ник: 3–24 символа. Разрешены буквы, цифры, _ и -.",
+            "error"
+        );
+        return;
+    }
+
+    if (state.user.nickname && !state.settings.nickChangeEnabled) {
+        toast("Изменение ника запрещено", "error");
+        return;
+    }
+
+    try {
+        if (hasAPI) {
+            if (!state.connected) {
+                throw new Error("Сервер недоступен.");
+            }
+
+            const result = await api("/profile/nickname", {
+                method: "PATCH",
+                body: { nickname }
+            });
+
+            if (!result.nickname) {
+                throw new Error("Привязка аккаунта не подтверждена.");
+            }
+
+            state.user.nickname = result.nickname;
+
+            toast("Игровой ник обновлён", "success");
+        } else {
+            state.user.nickname = nickname;
+
+            if (saveLocal()) {
+                toast("Ник сохранён на этом устройстве", "success");
+            }
+        }
+
+        render();
+    } catch (error) {
+        toast(error.message, "error");
+    }
+}
+
+/* ==============================================================
+   АДМИНИСТРАТИВНАЯ ПАНЕЛЬ
+============================================================== */
+
+function renderAdmin() {
+    if (!isAdmin()) {
+        return emptyState("lock", "Доступ запрещён", "Недостаточно прав.");
+    }
+
+    return `
+        ${pageHeading(
+            "Админ-панель",
+            state.localAdmin
+                ? "Локальная настройка интерфейса"
+                : "Управление магазином Velsafar Online"
+        )}
+
+        ${state.localAdmin ? notice(
+            "Режим предпросмотра. Настройки действуют только в этом браузере. Реальные пользователи, платежи и начисления недоступны."
+        ) : `
+            <div class="notice success">
+                ${icon("shield", "sm")}
+                <div>Доступ администратора подтверждён сервером.</div>
+            </div>
+        `}
+
+        <div class="admin-menu" id="adminMenu">
+            ${ADMIN_TABS.map(([key, label, name]) => `
+                <button class="admin-tab ${state.adminTab === key ? "active" : ""}"
+                        data-admin-tab="${key}">
+                    ${icon(name, "sm")}
+                    ${label}
+                </button>
+            `).join("")}
+        </div>
+
+        <div id="adminBody"></div>
+    `;
+}
+
+function renderAdminBody() {
+    if (!isAdmin() || !$("adminBody")) return;
+
+    const views = {
+        overview: renderAdminOverview,
+        users: renderAdminUsers,
+        orders: renderAdminOrders,
+        reviews: renderAdminReviews,
+        prices: renderAdminPrices,
+        bank: renderAdminBank,
+        support: renderAdminSupport,
+        credit: renderAdminCredit,
+        ranking: () => `
+            ${sectionHeading("Топ донатеров")}
+            ${rankingList()}
+        `,
+        logs: renderAdminLogs
+    };
+
+    const factory = views[state.adminTab] || renderAdminOverview;
+
+    $("adminBody").innerHTML = `<div class="page">${factory()}</div>`;
+
+    document.querySelectorAll("[data-admin-tab]").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.adminTab === state.adminTab
+        );
+    });
+}
+
+function setAdminTab(tab) {
+    if (!isAdmin()) return;
+
+    if (!ADMIN_TABS.some(item => item[0] === tab)) return;
+
+    state.adminTab = tab;
+
+    renderAdminBody();
+
+    const active = document.querySelector(
+        `[data-admin-tab="${tab}"]`
+    );
+
+    active?.scrollIntoView({
+        block: "nearest",
+        inline: "center",
+        behavior: "smooth"
+    });
+}
+
+function renderAdminOverview() {
+    const stats = state.admin.stats;
+    const live = state.connected && state.serverAdmin;
+
+    return `
+        <div class="grid-2">
+            ${statCard(
+                "users",
+                live ? fmt(stats.totalUsers) : "—",
+                "Пользователей"
+            )}
+
+            ${statCard(
+                "receipt",
+                live ? fmt(stats.totalOrders) : "—",
+                "Оплаченных заказов"
+            )}
+
+            ${statCard(
+                "star",
+                live ? fmt(stats.totalStars) : "—",
+                "Получено Stars"
+            )}
+
+            ${statCard(
+                "card",
+                live ? money(stats.totalUah) : "—",
+                "Получено гривен"
+            )}
+        </div>
+
+        <div class="panel mt12">
+            <div class="between">
+                <div>
+                    <div class="muted small">Всего продано BC</div>
+                    <h2 class="purple mt8">
+                        ${live ? fmt(stats.totalBC) + " BC" : "—"}
+                    </h2>
+                </div>
+
+                <div style="width:75px;height:63px">
+                    ${gem("cluster")}
+                </div>
+            </div>
+        </div>
+
+        ${sectionHeading("Быстрое управление")}
+
+        <div class="stack">
+            ${[
+                ["prices", "Настройки цен BC", "gem"],
+                ["bank", "Реквизиты для оплаты", "card"],
+                ["support", "Настройки поддержки", "support"],
+                ["reviews", "Проверка банковских платежей", "receipt"],
+                ["credit", "Ручное начисление BC", "plus"],
+                ["logs", "Журнал действий", "log"]
+            ].map(([tab, label, name]) => `
+                <button class="panel between"
+                        data-admin-tab="${tab}"
+                        style="text-align:left;width:100%">
+                    <span class="row">
+                        <span class="icon-box">${icon(name)}</span>
+                        <strong>${label}</strong>
+                    </span>
+                    ${icon("chevron", "sm")}
+                </button>
+            `).join("")}
+        </div>
+
+        ${live ? `
+            <button class="btn btn-ghost full mt16"
+                    data-action="admin-refresh">
+                ${icon("refresh")}
+                Обновить статистику
+            </button>
+        ` : `
+            <div class="mt16">
+                ${notice(
+                    "Настоящая статистика появится после подключения серверной базы данных."
+                )}
+            </div>
+        `}
+    `;
+}
+
+function renderAdminPrices() {
+    const s = state.settings;
+
+    return `
+        <form class="stack" id="pricesForm">
+
+            <div class="panel stack">
+                <div class="panel-title">
+                    ${icon("gem")}
+                    Настройки цен BC
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="bcPerStar">BC за 1 Star</label>
+                        <input id="bcPerStar" type="number"
+                               min="1" step="1" required
+                               value="${s.bcPerStar}">
+                    </div>
+
+                    <div class="field">
+                        <label for="bcPerUah">BC за 1 гривну</label>
+                        <input id="bcPerUah" type="number"
+                               min="1" step="1" required
+                               value="${s.bcPerUah}">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="minimum">Минимальная покупка BC</label>
+                    <input id="minimum" type="number"
+                           min="1" step="1" required
+                           value="${s.minimum}">
+                </div>
+
+                <div class="switch-row">
+                    <div>
+                        <strong>Произвольное количество</strong>
+                        <div class="small muted mt8">
+                            Разрешить ввод своей суммы BC
+                        </div>
+                    </div>
+                    ${toggleSwitch(
+                        "customEnabled",
+                        s.customEnabled,
+                        "Произвольное количество"
+                    )}
+                </div>
+
+                <div class="switch-row">
+                    <div>
+                        <strong>Изменение игрового ника</strong>
+                        <div class="small muted mt8">
+                            Разрешить пользователям менять ник
+                        </div>
+                    </div>
+                    ${toggleSwitch(
+                        "nickChangeEnabled",
+                        s.nickChangeEnabled,
+                        "Изменение игрового ника"
+                    )}
+                </div>
+            </div>
+
+            <div class="panel stack">
+                <div class="panel-title">
+                    ${icon("shop")}
+                    Пакеты валюты
+                </div>
+
+                ${notice(
+                    "Оставьте цену пустой для автоматического расчёта по курсу. Указанная вручную цена имеет приоритет."
+                )}
+
+                <div id="packageSettings" class="stack">
+                    ${s.packages.map((pack, index) => `
+                        <div class="admin-package"
+                             data-pack-index="${index}">
+
+                            <div class="between">
+                                <strong class="purple">
+                                    ${fmt(pack.bc)} BC
+                                </strong>
+
+                                ${toggleSwitch(
+                                    `packEnabled_${index}`,
+                                    pack.enabled,
+                                    `Доступность пакета ${pack.bc} BC`
+                                )}
+                            </div>
+
+                            <div class="field mt12">
+                                <label for="packBC_${index}">
+                                    Количество BC
+                                </label>
+                                <input type="number"
+                                       id="packBC_${index}"
+                                       min="1"
+                                       step="1"
+                                       required
+                                       value="${pack.bc}">
+                            </div>
+
+                            <div class="grid-2 mt12">
+                                <div class="field">
+                                    <label for="packStars_${index}">
+                                        Цена, Stars
+                                    </label>
+                                    <input type="number"
+                                           id="packStars_${index}"
+                                           min="1" step="1"
+                                           placeholder="Авто"
+                                           value="${pack.stars ?? ""}">
+                                </div>
+
+                                <div class="field">
+                                    <label for="packUah_${index}">
+                                        Цена, грн
+                                    </label>
+                                    <input type="number"
+                                           id="packUah_${index}"
+                                           min=".01" step=".01"
+                                           placeholder="Авто"
+                                           value="${pack.uah ?? ""}">
+                                </div>
+                            </div>
+
+                            <div class="tiny muted mt12"
+                                 id="packPreview_${index}">
+                                Сейчас:
+                                ${fmt(calculatePrice(pack.bc, pack).stars)} XTR ·
+                                ${money(calculatePrice(pack.bc, pack).uah)}
+                            </div>
+                        </div>
+                    `).join("")}
+                </div>
+
+                <button type="button" class="btn btn-secondary full"
+                        data-action="clear-package-prices">
+                    ${icon("refresh", "sm")}
+                    Автоматические цены для всех
+                </button>
+            </div>
+
+            ${notice(
+                "Изменение цен должно применяться только к новым заказам. Стоимость уже созданных заказов хранится сервером."
+            )}
+
+            <button type="submit" class="btn btn-primary full">
+                ${icon("check")}
+                Сохранить настройки цен
+            </button>
+
+            ${state.localAdmin ? `
+                <button type="button" class="btn btn-ghost full"
+                        data-action="reset-prices">
+                    Восстановить стандартные цены
+                </button>
+            ` : ""}
+        </form>
+    `;
+}
+
+function updateAdminPricePreview() {
+    if (!$("pricesForm")) return;
+
+    const starRate = Number($("bcPerStar").value);
+    const uahRate = Number($("bcPerUah").value);
+
+    state.settings.packages.forEach((pack, index) => {
+        const bc = Number($(`packBC_${index}`)?.value);
+        const rawStars = $(`packStars_${index}`)?.value;
+        const rawUah = $(`packUah_${index}`)?.value;
+
+        const stars = rawStars
+            ? Number(rawStars)
+            : Math.ceil(bc / starRate);
+
+        const uah = rawUah
+            ? Number(rawUah)
+            : Math.ceil(bc * 100 / uahRate) / 100;
+
+        const field = $(`packPreview_${index}`);
+
+        if (!field) return;
+
+        field.textContent = (
+            isPositiveInteger(bc) &&
+            isPositiveInteger(stars) &&
+            Number.isFinite(uah) &&
+            uah > 0
+        )
+            ? `Новая цена: ${fmt(stars)} XTR · ${money(uah)}`
+            : "Проверьте введённые значения";
+    });
+}
+
+function renderAdminBank() {
+    const bank = state.settings.bank;
+
+    return `
+        <form class="stack" id="bankForm">
+            <div class="bank-preview">
+                <div class="between">
+                    <strong id="previewBankName">
+                        ${esc(bank.bankName || "Название банка")}
+                    </strong>
+                    ${icon("card")}
+                </div>
+
+                <div class="bank-number" id="previewCardNumber">
+                    ${esc(maskCard(bank.card))}
+                </div>
+
+                <div id="previewRecipient" class="small">
+                    ${esc(bank.recipient || "Имя получателя")}
+                </div>
+            </div>
+
+            ${notice(
+                "Этот раздел предназначен для отдельного веб-магазина вне Telegram. Для цифровых товаров внутри Telegram используется оплата Stars."
+            )}
+
+            ${state.localAdmin ? notice(
+                "В локальном режиме не вводите реальные платёжные реквизиты. Данные предпросмотра сохраняются в браузере."
+            ) : ""}
+
+            <div class="panel stack">
+                <div class="panel-title">
+                    ${icon("card")}
+                    Реквизиты для оплаты
+                </div>
+
+                <div class="field">
+                    <label for="bankCard">Номер карты</label>
+                    <input id="bankCard"
+                           type="text"
+                           inputmode="numeric"
+                           autocomplete="off"
+                           maxlength="23"
+                           placeholder="0000 0000 0000 0000"
+                           value="${esc(bank.card.replace(/(.{4})/g, "$1 ").trim())}">
+                </div>
+
+                <button type="button" class="btn btn-secondary full"
+                        data-action="copy-admin-card">
+                    ${icon("copy", "sm")}
+                    Скопировать номер карты
+                </button>
+
+                <div class="field">
+                    <label for="bankRecipient">Имя получателя</label>
+                    <input id="bankRecipient" type="text"
+                           maxlength="100" autocomplete="off"
+                           placeholder="Имя и фамилия"
+                           value="${esc(bank.recipient)}">
+                </div>
+
+                <div class="field">
+                    <label for="bankName">Название банка</label>
+                    <input id="bankName" type="text"
+                           maxlength="80"
+                           placeholder="Название банка"
+                           value="${esc(bank.bankName)}">
+                </div>
+
+                <div class="field">
+                    <label for="bankComment">Комментарий к оплате</label>
+                    <textarea id="bankComment" maxlength="250"
+                              placeholder="Инструкция для покупателя">${esc(bank.comment)}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary full">
+                    ${icon("check")}
+                    Сохранить реквизиты
+                </button>
+            </div>
+
+            ${notice(
+                "Не вводите CVV, PIN-код, срок действия карты или коды подтверждения. Подтверждение поступления средств выполняет администратор."
+            )}
+        </form>
+    `;
+}
+
+function updateBankPreview() {
+    if (!$("bankCard")) return;
+
+    const input = $("bankCard");
+
+    const digits = input.value.replace(/\D/g, "").slice(0, 19);
+
+    input.value = digits.replace(/(.{4})/g, "$1 ").trim();
+
+    $("previewCardNumber").textContent = maskCard(digits);
+
+    $("previewBankName").textContent =
+        $("bankName").value.trim() || "Название банка";
+
+    $("previewRecipient").textContent =
+        $("bankRecipient").value.trim() || "Имя получателя";
+}
+
+function renderAdminSupport() {
+    const support = state.settings.support;
+
+    return `
+        <form class="panel stack" id="supportForm">
+            <div class="panel-title">
+                ${icon("support")}
+                Настройки поддержки
+            </div>
+
+            <div class="support-icon" style="width:72px;height:72px;margin-bottom:5px">
+                ${icon("support")}
+            </div>
+
+            <div class="center">
+                <div class="small muted">Текущий Username</div>
+                <h2 class="purple mt8">
+                    @${esc(support.username)}
+                </h2>
+            </div>
+
+            <div class="field">
+                <label for="supportUsername">
+                    Telegram Username поддержки
+                </label>
+
+                <input id="supportUsername"
+                       type="text"
+                       maxlength="33"
+                       required
+                       autocomplete="off"
+                       placeholder="@VelsafarSupport"
+                       value="@${esc(support.username)}">
+
+                <small class="muted">
+                    5–32 символа: латинские буквы, цифры
+                    и нижнее подчёркивание.
+                </small>
+            </div>
+
+            <div class="switch-row">
+                <div>
+                    <strong>Показывать поддержку</strong>
+                    <div class="small muted mt8">
+                        Отображать раздел в нижнем меню
+                    </div>
+                </div>
+
+                ${toggleSwitch(
+                    "supportEnabled",
+                    support.enabled,
+                    "Показывать поддержку"
+                )}
+            </div>
+
+            <button type="submit" class="btn btn-primary full">
+                ${icon("check")}
+                Сохранить настройки
+            </button>
+
+            <button type="button" class="btn btn-secondary full"
+                    data-action="preview-support">
+                ${icon("send")}
+                Проверить ссылку
+            </button>
+        </form>
+    `;
+}
+
+function renderAdminUsers() {
+    return `
+        <div class="panel stack">
+            <div class="panel-title">
+                ${icon("users")}
+                Пользователи
+            </div>
+
+            <div class="field">
+                <label for="adminSearch">Поиск игрока</label>
+                <input type="search"
+                       id="adminSearch"
+                       value="${esc(state.search)}"
+                       placeholder="Telegram ID, ник или Username">
+            </div>
+        </div>
+
+        <div id="adminUsersList" class="stack mt16">
+            ${adminUserList()}
+        </div>
+    `;
+}
+
+function adminUserList() {
+    const query = state.search.trim().toLowerCase();
+
+    const users = state.admin.users.filter(user =>
+        !query ||
+        String(user.id).includes(query) ||
+        String(user.nickname || "").toLowerCase().includes(query) ||
+        String(user.username || "").toLowerCase()
+            .includes(query.replace(/^@/, ""))
+    );
+
+    if (!users.length) {
+        return emptyState(
+            "users",
+            state.connected ? "Игроки не найдены" : "Нет данных пользователей",
+            state.connected
+                ? "Измените поисковый запрос."
+                : "Настоящие аккаунты загружаются только с сервера."
+        );
+    }
+
+    return users.map(user => `
+        <div class="admin-user">
+            <div class="between">
+                <div class="grow">
+                    <h3 class="break">
+                        ${esc(user.nickname || "Без ника")}
+                    </h3>
+                    <div class="small muted mt8 break">
+                        ${user.username ? "@" + esc(user.username) : "—"}
+                    </div>
+                </div>
+
+                <strong class="purple">${fmt(user.balance)} BC</strong>
+            </div>
+
+            <div class="mt12">
+                ${infoRow("Telegram ID", user.id)}
+                ${infoRow("Куплено BC", fmt(user.totalBC))}
+                ${infoRow("Потрачено Stars", fmt(user.totalStars))}
+                ${infoRow("Потрачено гривен", money(user.totalUah))}
+            </div>
+
+            <div class="grid-2 mt12">
+                <button class="btn btn-secondary btn-sm"
+                        data-action="user-history"
+                        data-id="${esc(user.id)}">
+                    ${icon("history", "sm")}
+                    История
+                </button>
+
+                <button class="btn btn-secondary btn-sm"
+                        data-action="user-credit"
+                        data-id="${esc(user.id)}">
+                    ${icon("plus", "sm")}
+                    Начислить
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function renderAdminOrders() {
+    const orders = [...state.admin.orders].sort(
+        (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+    );
+
+    return `
+        ${sectionHeading("Все покупки", `
+            <button class="text-button" data-action="admin-refresh">
+                ${icon("refresh", "sm")} Обновить
+            </button>
+        `)}
+
+        ${orders.length ? `
+            <div class="stack">
+                ${orders.map(order => renderHistoryItem(order, true)).join("")}
+            </div>
+        ` : emptyState(
+            "receipt",
+            "Нет заказов",
+            state.connected
+                ? "Покупатели ещё не создали заказы."
+                : "Подключите сервер для просмотра реальных заказов."
+        )}
+    `;
+}
+
+function renderAdminReviews() {
+    const requests = state.admin.orders.filter(order =>
+        order.method === "card" && order.status === "review"
+    );
+
+    return `
+        ${sectionHeading("Проверка платежей")}
+
+        <div class="mb12">
+            ${notice(
+                "Подтверждайте заказ только после проверки фактического поступления перевода. Клиентская отметка «Я оплатил» не является доказательством оплаты."
+            )}
+        </div>
+
+        ${requests.length ? `
+            <div class="stack">
+                ${requests.map(order => `
+                    <div class="panel">
+                        <div class="between">
+                            <strong>Заказ №${esc(order.id)}</strong>
+                            ${statusBadge(order.status)}
+                        </div>
+
+                        <div class="mt12">
+                            ${infoRow("Игровой ник", order.nickname || "—")}
+                            ${infoRow("Telegram ID", order.userId || "—")}
+                            ${infoRow(
+                                "Username",
+                                order.username ? "@" + order.username : "—"
+                            )}
+                            ${infoRow("Количество BC", fmt(order.bc))}
+                            ${infoRow("Перевод", money(order.uah))}
+                            ${infoRow("Дата", dateTime(order.createdAt))}
+                        </div>
+
+                        <div class="grid-2 mt12">
+                            <button class="btn btn-success btn-sm"
+                                    data-action="review-approve"
+                                    data-id="${esc(order.id)}">
+                                Подтвердить
+                            </button>
+
+                            <button class="btn btn-danger btn-sm"
+                                    data-action="review-reject"
+                                    data-id="${esc(order.id)}">
+                                Отклонить
+                            </button>
+                        </div>
+                    </div>
+                `).join("")}
+            </div>
+        ` : emptyState(
+            "check",
+            "Нет заявок на проверку",
+            state.connected
+                ? "Все поступившие заявки обработаны."
+                : "Реальные заявки будут поступать с сервера."
+        )}
+    `;
+}
+
+function renderAdminCredit() {
+    return `
+        <form class="panel stack" id="creditForm">
+            <div class="panel-title">
+                ${icon("plus")}
+                Ручное начисление BC
+            </div>
+
+            <div class="field">
+                <label for="creditUserId">Telegram ID игрока</label>
+                <input id="creditUserId"
+                       type="text"
+                       inputmode="numeric"
+                       pattern="[0-9]{1,20}"
+                       required
+                       placeholder="123456789">
+            </div>
+
+            <div class="field">
+                <label for="creditAmount">Количество BC</label>
+                <input id="creditAmount"
+                       type="number"
+                       min="1"
+                       max="${CONFIG.MAX_CUSTOM_BC}"
+                       step="1" required
+                       placeholder="1000">
+            </div>
+
+            <div class="field">
+                <label for="creditReason">Причина начисления</label>
+                <textarea id="creditReason"
+                          minlength="3"
+                          maxlength="250"
+                          required
+                          placeholder="Укажите обязательную причину"></textarea>
+            </div>
+
+            ${notice(
+                "Каждое начисление должно фиксироваться в серверном журнале. Оно не считается покупкой и не влияет на рейтинг."
+            )}
+
+            ${!state.connected ? notice(
+                "Настоящее начисление невозможно без сервера магазина и интеграции с игровым сервером.",
+                "error"
+            ) : ""}
+
+            <button type="submit"
+                    class="btn btn-primary full"
+                    ${!state.connected || !state.serverAdmin ? "disabled" : ""}>
+                ${icon("plus")}
+                Начислить BC
+            </button>
+        </form>
+    `;
+}
+
+function renderAdminLogs() {
+    const logs = state.admin.logs;
+
+    return `
+        ${sectionHeading("Журнал действий")}
+
+        ${state.localAdmin ? `
+            <div class="mb12">
+                ${notice(
+                    "Локальный журнал предназначен только для предпросмотра. Он не заменяет защищённый серверный аудит."
+                )}
+            </div>
+        ` : ""}
+
+        ${logs.length ? `
+            <div class="stack">
+                ${logs.map(log => `
+                    <div class="log-item">
+                        <div class="row">
+                            <div class="icon-box">${icon("log")}</div>
+                            <div class="grow">
+                                <strong class="break">
+                                    ${esc(log.action)}
+                                </strong>
+                                <div class="tiny muted mt8">
+                                    ${esc(dateTime(log.createdAt))}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="small purple mt12 break">
+                            ${esc(log.username || "Администратор")}
+                            · ID ${esc(log.adminId || "—")}
+                        </div>
+
+                        ${log.oldValue !== undefined ? `
+                            <div class="log-values">Было:
+${esc(formatLogValue(log.oldValue))}</div>
+                        ` : ""}
+
+                        ${log.newValue !== undefined ? `
+                            <div class="log-values">Стало:
+${esc(formatLogValue(log.newValue))}</div>
+                        ` : ""}
+                    </div>
+                `).join("")}
+            </div>
+        ` : emptyState(
+            "log",
+            "Журнал пуст",
+            "Здесь появятся изменения настроек и действия администраторов."
+        )}
+    `;
+}
+
+function formatLogValue(value) {
+    if (value === null) return "—";
+
+    if (typeof value === "object") {
+        return JSON.stringify(value, null, 2);
+    }
+
+    return String(value);
+}
+
+/* ==============================================================
+   СОХРАНЕНИЕ НАСТРОЕК АДМИНИСТРАТОРА
+============================================================== */
+
+async function saveSettings(section, values, action) {
+    if (!isAdmin()) {
+        throw new Error("Доступ запрещён.");
+    }
+
+    if (state.localAdmin) {
+        let oldValue;
+        let newValue;
+
+        if (section === "prices") {
+            oldValue = {
+                bcPerStar: state.settings.bcPerStar,
+                bcPerUah: state.settings.bcPerUah,
+                minimum: state.settings.minimum,
+                customEnabled: state.settings.customEnabled,
+                nickChangeEnabled: state.settings.nickChangeEnabled,
+                packages: clone(state.settings.packages)
+            };
+
+            Object.assign(state.settings, clone(values));
+
+            newValue = clone(values);
+        } else {
+            oldValue = clone(state.settings[section]);
+            state.settings[section] = clone(values);
+            newValue = clone(values);
+        }
+
+        /*
+           Номера карт не записываются открытым текстом в журнал.
+        */
+        if (section === "bank") {
+            oldValue.card = maskCard(oldValue.card);
+            newValue.card = maskCard(newValue.card);
+        }
+
+        localLog(action, oldValue, newValue);
+
+        if (saveLocal()) {
+            toast("Локальные настройки сохранены", "success");
+        }
+    } else {
+        if (!state.connected || !state.serverAdmin) {
+            throw new Error("Административный доступ не подтверждён.");
+        }
+
+        const result = await api(
+            `/admin/settings/${encodeURIComponent(section)}`,
+            {
+                method: "PATCH",
+                body: values
+            }
+        );
+
+        if (result.settings) {
+            state.settings = normalizeSettings(result.settings);
+        } else {
+            await refreshData({ silent: true, redraw: false });
+        }
+
+        toast("Настройки сохранены на сервере", "success");
+
+        await loadAdminData();
+    }
+
+    render();
+}
+
+async function savePrices() {
+    if (!isAdmin()) return;
+
+    const bcPerStar = Number($("bcPerStar").value);
+    const bcPerUah = Number($("bcPerUah").value);
+    const minimum = Number($("minimum").value);
+
+    if (![bcPerStar, bcPerUah, minimum].every(value =>
+        isPositiveInteger(value)
+    )) {
+        throw new Error("Курс и минимум должны быть положительными целыми числами.");
+    }
+
+    const packages = [];
+    const uniqueAmounts = new Set();
+
+    for (let index = 0; index < state.settings.packages.length; index++) {
+        const original = state.settings.packages[index];
+
+        const bc = Number($(`packBC_${index}`).value);
+        const rawStars = $(`packStars_${index}`).value.trim();
+        const rawUah = $(`packUah_${index}`).value.trim();
+
+        const stars = rawStars === "" ? null : Number(rawStars);
+        const uah = rawUah === "" ? null : Number(rawUah);
+        const enabled = $(`packEnabled_${index}`).checked;
+
+        if (!isPositiveInteger(bc)) {
+            throw new Error(`Некорректное количество BC в пакете №${index + 1}.`);
+        }
+
+        if (uniqueAmounts.has(bc)) {
+            throw new Error("Количество BC в пакетах не должно повторяться.");
+        }
+
+        uniqueAmounts.add(bc);
+
+        if (stars !== null && !isPositiveInteger(stars)) {
+            throw new Error(`Цена Stars пакета ${fmt(bc)} BC должна быть целой.`);
+        }
+
+        if (uah !== null && (
+            !Number.isFinite(uah) ||
+            uah <= 0 ||
+            uah > CONFIG.MAX_CUSTOM_BC ||
+            !/^\d+(\.\d{1,2})?$/.test(rawUah)
+        )) {
+            throw new Error(`Некорректная цена в гривнах для ${fmt(bc)} BC.`);
+        }
+
+        packages.push({
+            id: original.id,
+            bc,
+            stars,
+            uah,
+            enabled
+        });
+    }
+
+    const values = {
+        bcPerStar,
+        bcPerUah,
+        minimum,
+        customEnabled: $("customEnabled").checked,
+        nickChangeEnabled: $("nickChangeEnabled").checked,
+        packages
+    };
+
+    await saveSettings(
+        "prices",
+        values,
+        "Изменены цены и настройки пакетов BC"
+    );
+}
+
+async function saveSupportSettings() {
+    const username = normalizeUsername($("supportUsername").value);
+    const enabled = $("supportEnabled").checked;
+
+    if (!validUsername(username)) {
+        throw new Error("Введите корректный Telegram Username.");
+    }
+
+    await saveSettings(
+        "support",
+        { username, enabled },
+        "Изменены настройки поддержки"
+    );
+}
+
+async function saveBankSettings() {
+    const card = $("bankCard").value.replace(/\D/g, "");
+    const recipient = $("bankRecipient").value.trim();
+    const bankName = $("bankName").value.trim();
+    const comment = $("bankComment").value.trim();
+
+    if (card && !/^\d{13,19}$/.test(card)) {
+        throw new Error("Номер карты должен содержать от 13 до 19 цифр.");
+    }
+
+    if (card && (!recipient || !bankName)) {
+        throw new Error("Укажите имя получателя и название банка.");
+    }
+
+    await saveSettings(
+        "bank",
+        { card, recipient, bankName, comment },
+        "Изменены банковские реквизиты"
+    );
+}
+
+function confirmResetPrices() {
+    if (!state.localAdmin) return;
+
+    openModal("Восстановить цены?", `
+        <p class="muted">
+            Будут восстановлены стандартные пакеты, минимальная покупка
+            1000 BC и курсы 100 BC за 1 Star или 1 гривну.
+        </p>
+
+        <button class="btn btn-primary full mt16"
+                data-action="apply-reset-prices">
+            Восстановить
+        </button>
+
+        <button class="btn btn-ghost full mt12"
+                data-action="close-modal">
+            Отмена
+        </button>
+    `);
+}
+
+async function resetPrices() {
+    if (!state.localAdmin) return;
+
+    closeModal();
+
+    await saveSettings(
+        "prices",
+        {
+            bcPerStar: 100,
+            bcPerUah: 100,
+            minimum: 1000,
+            customEnabled: true,
+            nickChangeEnabled: true,
+            packages: clone(DEFAULT_SETTINGS.packages)
+        },
+        "Восстановлены стандартные цены"
+    );
+}
+
+/* ==============================================================
+   РЕАЛЬНЫЕ АДМИНИСТРАТИВНЫЕ ОПЕРАЦИИ
+   Только через авторизованный backend.
+============================================================== */
+
+function showUserHistory(userId) {
+    if (!state.serverAdmin || !state.connected) return;
+
+    const orders = state.admin.orders.filter(
+        order => String(order.userId) === String(userId)
+    );
+
+    openModal(`История игрока ${userId}`, `
+        ${orders.length ? `
+            <div class="stack">
+                ${orders.map(order => renderHistoryItem(order, true)).join("")}
+            </div>
+        ` : emptyState(
+            "history",
+            "Нет операций",
+            "У игрока пока нет заказов."
+        )}
+    `);
+}
+
+function confirmReview(orderId, decision) {
+    if (!state.serverAdmin || !state.connected) {
+        toast("Операция доступна только на сервере", "error");
+        return;
+    }
+
+    const order = state.admin.orders.find(
+        item => String(item.id) === String(orderId)
+    );
+
+    if (!order || order.status !== "review" || order.method !== "card") {
+        toast("Заявка недоступна или уже обработана", "error");
+        return;
+    }
+
+    const approved = decision === "approve";
+
+    openModal(
+        approved ? "Подтвердить перевод?" : "Отклонить заявку?",
+        `
+            ${infoRow("Заказ", "#" + order.id)}
+            ${infoRow("Игровой ник", order.nickname || "—")}
+            ${infoRow("К начислению", fmt(order.bc) + " BC")}
+            ${infoRow("Перевод", money(order.uah))}
+
+            <div class="mt12">
+                ${notice(approved
+                    ? "Подтверждайте только проверенный перевод. Повторное начисление должно исключаться сервером."
+                    : "Укажите причину отклонения заявки."
+                )}
+            </div>
+
+            <div class="field mt16">
+                <label for="reviewReason">
+                    ${approved ? "Комментарий проверки" : "Причина отклонения"}
+                </label>
+
+                <textarea id="reviewReason" maxlength="250"
+                          placeholder="${approved
+                            ? "Поступление проверено"
+                            : "Причина отклонения"}"></textarea>
+            </div>
+
+            <button class="btn ${approved ? "btn-success" : "btn-danger"} full mt16"
+                    data-action="execute-review"
+                    data-decision="${decision}"
+                    data-id="${esc(order.id)}">
+                ${approved ? "Подтвердить оплату" : "Отклонить оплату"}
+            </button>
+
+            <button class="btn btn-ghost full mt12"
+                    data-action="close-modal">
+                Отмена
+            </button>
+        `
+    );
+}
+
+async function executeReview(orderId, decision) {
+    if (!state.connected || !state.serverAdmin || state.busy) return;
+
+    if (!["approve", "reject"].includes(decision)) return;
+
+    const reason = $("reviewReason")?.value.trim() || "";
+
+    if (decision === "reject" && reason.length < 3) {
+        toast("Укажите причину отклонения", "error");
+        return;
+    }
+
+    state.busy = true;
+
+    try {
+        await api(
+            `/admin/orders/${encodeURIComponent(orderId)}/${decision}`,
+            {
+                method: "POST",
+                body: { reason }
+            }
+        );
+
+        closeModal();
+
+        toast(
+            decision === "approve"
+                ? "Сервер подтвердил обработку платежа"
+                : "Заявка отклонена",
+            "success"
+        );
+
+        await Promise.all([
+            refreshData({ silent: true, redraw: false }),
+            loadAdminData()
+        ]);
+
+        render();
+    } catch (error) {
+        toast(error.message, "error");
+    } finally {
+        state.busy = false;
+    }
+}
+
+let pendingCredit = null;
+
+function prepareCredit() {
+    if (!state.connected || !state.serverAdmin) {
+        throw new Error("Ручное начисление требует доступа к серверу.");
+    }
+
+    const userId = $("creditUserId").value.trim();
+    const bc = Number($("creditAmount").value);
+    const reason = $("creditReason").value.trim();
+
+    if (!/^\d{1,20}$/.test(userId)) {
+        throw new Error("Укажите корректный Telegram ID.");
+    }
+
+    if (!isPositiveInteger(bc)) {
+        throw new Error("Введите корректное количество BC.");
+    }
+
+    if (reason.length < 3) {
+        throw new Error("Укажите причину начисления.");
+    }
+
+    if (!window.crypto?.randomUUID) {
+        throw new Error("Для операции требуется защищённое HTTPS-соединение.");
+    }
+
+    pendingCredit = {
+        userId,
+        bc,
+        reason,
+
+        /*
+           Сервер должен сохранять уникальный ключ операции
+           для предотвращения повторного исполнения запроса.
+        */
+        idempotencyKey: crypto.randomUUID()
+    };
+
+    openModal("Подтвердить начисление?", `
+        ${infoRow("Telegram ID", userId)}
+        ${infoRow("Количество", `${fmt(bc)} BC`)}
+        ${infoRow("Причина", reason)}
+
+        <button class="btn btn-primary full mt16"
+                data-action="execute-credit">
+            Подтвердить начисление
+        </button>
+
+        <button class="btn btn-ghost full mt12"
+                data-action="close-modal">
+            Отмена
+        </button>
+    `);
+}
+
+async function executeCredit() {
+    if (!pendingCredit ||
+        !state.connected ||
+        !state.serverAdmin ||
+        state.busy) return;
+
+    state.busy = true;
+
+    try {
+        const result = await api("/admin/credits", {
+            method: "POST",
+            body: pendingCredit
+        });
+
+        if (result.success !== true) {
+            throw new Error("Сервер не подтвердил начисление.");
+        }
+
+        pendingCredit = null;
+
+        closeModal();
+
+        toast("Сервер подтвердил начисление BC", "success");
+
+        await loadAdminData();
+        await refreshData({ silent: true });
+    } catch (error) {
+        toast(error.message, "error");
+    } finally {
+        state.busy = false;
+    }
+}
+
+/* ==============================================================
+   ПОДДЕРЖКА
+============================================================== */
+
+function openSupport(username = state.settings.support.username) {
+    const normalized = normalizeUsername(username);
+
+    if (!validUsername(normalized)) {
+        toast("Некорректный Username поддержки", "error");
+        return;
+    }
+
+    const link = `https://t.me/${normalized}`;
+
+    try {
+        if (isTelegram && tg.openTelegramLink) {
+            tg.openTelegramLink(link);
+        } else {
+            window.open(link, "_blank", "noopener,noreferrer");
+        }
+    } catch {
+        window.location.href = link;
+    }
+}
+
+/* ==============================================================
+   ОБРАБОТЧИКИ СОБЫТИЙ
+============================================================== */
+
+document.addEventListener("click", async event => {
+    const nav = event.target.closest("[data-nav]");
+
+    if (nav) {
+        navigate(nav.dataset.nav);
+        return;
+    }
+
+    const adminTab = event.target.closest("[data-admin-tab]");
+
+    if (adminTab) {
+        setAdminTab(adminTab.dataset.adminTab);
+        return;
+    }
+
+    const target = event.target.closest("[data-action]");
+
+    if (!target || target.disabled) return;
+
+    const action = target.dataset.action;
+
+    try {
+        switch (action) {
+            case "close-modal":
+                closeModal();
+                break;
+
+            case "buy-package": {
+                const pack = availablePackages().find(
+                    item => String(item.id) === target.dataset.id
+                );
+
+                if (!pack) {
+                    toast("Пакет больше недоступен", "error");
+                    break;
+                }
+
+                notifyHaptic();
+                openPurchase(pack.bc, pack);
+                break;
+            }
+
+            case "focus-custom":
+                $("customPanel")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+                setTimeout(() => {
+                    $("customBC")?.focus({ preventScroll: true });
+                    $("customBC")?.select();
+                }, 350);
+                break;
+
+            case "add-bc": {
+                const input = $("customBC");
+
+                if (!input) break;
+
+                const current = Number(input.value) || 0;
+
+                input.value = Math.min(
+                    CONFIG.MAX_CUSTOM_BC,
+                    current + Number(target.dataset.amount)
+                );
+
+                updateCustomPrice();
+                notifyHaptic();
+                break;
+            }
+
+            case "buy-custom":
+                openPurchase(Number($("customBC")?.value));
+                break;
+
+            case "confirm-stars":
+                confirmStars();
+                break;
+
+            case "pay-stars":
+                await payStars();
+                break;
+
+            case "confirm-card":
+                confirmCard();
+                break;
+
+            case "create-card-order":
+                await createCardOrder();
+                break;
+
+            case "submit-card-payment":
+                await submitCardPayment(target.dataset.id);
+                break;
+
+            case "copy-order-card":
+                if (canUseCard()) await copyText(target.dataset.value);
+                break;
+
+            case "back-purchase":
+                renderPurchaseModal();
+                break;
+
+            case "copy-id":
+                await copyText(state.user.id);
+                break;
+
+            case "copy-value":
+                await copyText(target.dataset.value);
+                break;
+
+            case "open-support":
+                if (state.settings.support.enabled) openSupport();
+                break;
+
+            case "copy-support":
+                await copyText("@" + state.settings.support.username);
+                break;
+
+            case "preview-support":
+                if (isAdmin()) openSupport($("supportUsername").value);
+                break;
+
+            case "history-filter":
+                state.filter = target.dataset.filter;
+                render();
+                break;
+
+            case "order-details":
+                showOrderDetails(target.dataset.id);
+                break;
+
+            case "admin-order-details":
+                showOrderDetails(target.dataset.id, true);
+                break;
+
+            case "refresh":
+                if (!hasAPI) {
+                    toast("Сервер магазина пока не подключён.");
+                } else {
+                    target.disabled = true;
+                    const updated = await refreshData();
+
+                    if (updated) {
+                        toast("Данные обновлены", "success");
+                    }
+
+                    if (target.isConnected) target.disabled = false;
+                }
+                break;
+
+            case "admin-refresh":
+                if (state.connected && state.serverAdmin) {
+                    await loadAdminData();
+                    toast("Административные данные обновлены", "success");
+                } else {
+                    toast("Требуется серверная интеграция.");
+                }
+                break;
+
+            case "clear-package-prices":
+                if (!isAdmin()) break;
+
+                state.settings.packages.forEach((pack, index) => {
+                    $(`packStars_${index}`).value = "";
+                    $(`packUah_${index}`).value = "";
+                });
+
+                updateAdminPricePreview();
+
+                toast("Цены переведены в режим автоматического расчёта.");
+                break;
+
+            case "reset-prices":
+                confirmResetPrices();
+                break;
+
+            case "apply-reset-prices":
+                await resetPrices();
+                break;
+
+            case "copy-admin-card":
+                if (isAdmin()) {
+                    await copyText(
+                        $("bankCard").value.replace(/\D/g, "")
+                    );
+                }
+                break;
+
+            case "user-history":
+                showUserHistory(target.dataset.id);
+                break;
+
+            case "user-credit":
+                if (state.connected && state.serverAdmin) {
+                    setAdminTab("credit");
+                    $("creditUserId").value = target.dataset.id;
+                }
+                break;
+
+            case "review-approve":
+                confirmReview(target.dataset.id, "approve");
+                break;
+
+            case "review-reject":
+                confirmReview(target.dataset.id, "reject");
+                break;
+
+            case "execute-review":
+                await executeReview(
+                    target.dataset.id,
+                    target.dataset.decision
+                );
+                break;
+
+            case "execute-credit":
+                await executeCredit();
+                break;
+        }
+    } catch (error) {
+        toast(error.message || "Произошла ошибка.", "error");
+    }
+});
+
+document.addEventListener("submit", async event => {
+    const form = event.target;
+
+    event.preventDefault();
+
+    const button = form.querySelector('[type="submit"]');
+
+    if (button?.disabled) return;
+
+    if (button) button.disabled = true;
+
+    try {
+        switch (form.id) {
+            case "nicknameForm":
+                await saveNickname();
+                break;
+
+            case "pricesForm":
+                if (isAdmin()) await savePrices();
+                break;
+
+            case "supportForm":
+                if (isAdmin()) await saveSupportSettings();
+                break;
+
+            case "bankForm":
+                if (isAdmin()) await saveBankSettings();
+                break;
+
+            case "creditForm":
+                if (isAdmin()) prepareCredit();
+                break;
+        }
+    } catch (error) {
+        toast(error.message || "Не удалось сохранить данные.", "error");
+    } finally {
+        if (button?.isConnected) button.disabled = false;
+    }
+});
+
+document.addEventListener("input", event => {
+    const element = event.target;
+
+    if (element.id === "customBC") {
+        updateCustomPrice();
+    }
+
+    if (element.id === "adminSearch" && isAdmin()) {
+        state.search = element.value;
+
+        if ($("adminUsersList")) {
+            $("adminUsersList").innerHTML = adminUserList();
+        }
+    }
+
+    if (["bankCard", "bankName", "bankRecipient"].includes(element.id)) {
+        updateBankPreview();
+    }
+
+    if (element.closest("#pricesForm")) {
+        updateAdminPricePreview();
+    }
+});
+
+$("modalBackdrop").addEventListener("click", event => {
+    if (event.target === $("modalBackdrop")) {
+        closeModal();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !$("modalBackdrop").hidden) {
+        closeModal();
+    }
+
+    if (event.key === "Tab" && !$("modalBackdrop").hidden) {
+        const focusable = [...$("modal").querySelectorAll(
+            'button:not(:disabled), input:not(:disabled), textarea, select, a[href]'
+        )];
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+});
+
+/* Подстановка букв, если Telegram-аватар недоступен. */
+document.addEventListener("error", event => {
+    const target = event.target;
+
+    if (target instanceof HTMLImageElement &&
+        target.hasAttribute("data-avatar-image")) {
+        if (target.parentElement) {
+            target.parentElement.textContent = initials();
+        }
+    }
+}, true);
+
+/* Логотип logo.png с автоматической заменой на эмблему. */
+function initLogo() {
+    const image = $("gameLogo");
+    const fallback = $("logoFallback");
+
+    function loaded() {
+        if (image.naturalWidth > 0) {
+            image.hidden = false;
+            fallback.hidden = true;
+        }
+    }
+
+    function failed() {
+        image.hidden = true;
+        fallback.hidden = false;
+    }
+
+    image.addEventListener("load", loaded);
+    image.addEventListener("error", failed);
+
+    if (image.complete) {
+        image.naturalWidth > 0 ? loaded() : failed();
+    }
+}
+
+/* ==============================================================
+   АВТОМАТИЧЕСКАЯ СИНХРОНИЗАЦИЯ
+============================================================== */
+
+function canAutoRefresh() {
+    const editing = document.activeElement?.matches(
+        "input, textarea, select"
+    );
+
+    return hasAPI &&
+           !document.hidden &&
+           !state.loading &&
+           !state.busy &&
+           !state.checkingPayment &&
+           !editing &&
+           $("modalBackdrop").hidden &&
+           state.page !== "admin";
+}
+
+function startSynchronization() {
+    if (!hasAPI) return;
+
+    setInterval(async () => {
+        if (canAutoRefresh()) {
+            /*
+               Не сбрасываем пользовательский ввод на странице покупки.
+            */
+            await refreshData({
+                silent: true,
+                redraw: state.page !== "shop"
+            });
+        }
+    }, CONFIG.REFRESH_INTERVAL);
+
+    document.addEventListener("visibilitychange", () => {
+        if (canAutoRefresh()) {
+            refreshData({
+                silent: true,
+                redraw: state.page !== "shop"
+            });
+        }
+    });
+
+    window.addEventListener("online", () => {
+        if (canAutoRefresh()) {
+            refreshData({ silent: true });
+        }
+    });
+}
+
+/* Обновление локальных настроек между вкладками браузера. */
+window.addEventListener("storage", event => {
+    if (hasAPI || event.key !== CONFIG.STORAGE_KEY) return;
+
+    if (document.activeElement?.matches("input, textarea, select")) {
+        return;
+    }
+
+    loadLocal();
+    render();
+});
+
+/* ==============================================================
+   ЗАПУСК ПРИЛОЖЕНИЯ
+============================================================== */
+
+async function init() {
+    const startedAt = Date.now();
+
+    initLogo();
+    initTelegram();
+
+    try {
+        if (hasAPI) {
+            $("splashText").textContent = "Подключение к серверу...";
+
+            render();
+
+            await refreshData({
+                silent: true,
+                redraw: false
+            });
+
+            if (!state.connected) {
+                toast("Не удалось подключиться к серверу магазина.", "error");
+            }
+        } else {
+            loadLocal();
+        }
+
+        render();
+
+        startSynchronization();
+    } catch (error) {
+        console.error("Ошибка инициализации:", error);
+
+        $("main").innerHTML = emptyState(
+            "info",
+            "Ошибка загрузки магазина",
+            "Обновите страницу или проверьте подключение.",
+            `<button class="btn btn-primary"
+                     data-action="refresh">
+                Повторить попытку
+            </button>`
+        );
+    } finally {
+        const wait = Math.max(0, 850 - (Date.now() - startedAt));
+
+        setTimeout(() => {
+            $("splash").classList.add("done");
+
+            setTimeout(() => {
+                $("splash").hidden = true;
+            }, 450);
+        }, wait);
+    }
+}
+
+init();
+</script>
+
+</body>
+</html>
+```
